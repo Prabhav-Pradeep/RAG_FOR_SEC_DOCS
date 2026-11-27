@@ -13,21 +13,40 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
     elements = partition_html(filename=filepath)
     
     parsed_blocks = []
-    current_item_section = "Unknown" # This acts as our running bookmark
-    
+    # Two running bookmarks: item numbers restart in each Part
+    # (10-Q Part I Item 2 = MD&A, Part II Item 2 = share buybacks)
+    current_part = None
+    current_item = None
+
     # Regex to catch headers like "ITEM 1A. RISK FACTORS" or "Item 1."
     item_pattern = re.compile(r"^item\s+([0-9a-z]+)\.", re.IGNORECASE)
-    
+    # Regex to catch "PART I", "PART II - OTHER INFORMATION", "PART IV"
+    # (iv is listed first so "IV" isn't matched as just "I")
+    part_pattern = re.compile(r"^part\s+(iv|i{1,3})\b", re.IGNORECASE)
+
     for element in elements:
         category = element.category
         clean_text = str(element).strip()
-        
-        # 1. Update our "bookmark" if we hit a new SEC Item section
-        if category in ["Title", "NarrativeText"] and len(clean_text) < 100:
-            match = item_pattern.match(clean_text)
-            if match:
-                current_item_section = f"Item {match.group(1).upper()}"
-                
+
+        # 1. Update our bookmarks if we hit a new Part or Item heading
+        if category in ["Title", "NarrativeText", "UncategorizedText"] and len(clean_text) < 150:
+            part_match = part_pattern.match(clean_text)
+            item_match = item_pattern.match(clean_text)
+            if part_match:
+                current_part = part_match.group(1).upper()
+                current_item = None  # new Part: the old Item no longer applies
+            elif item_match:
+                current_item = item_match.group(1).upper()
+
+        if current_part and current_item:
+            current_item_section = f"Part {current_part}, Item {current_item}"
+        elif current_item:
+            current_item_section = f"Item {current_item}"
+        elif current_part:
+            current_item_section = f"Part {current_part}"
+        else:
+            current_item_section = "Unknown"
+
         # 2. Build the combined metadata dictionary for this specific block
         block_metadata = {
             "ticker": doc_metadata.get("ticker"),

@@ -3,7 +3,7 @@ import pickle
 import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer, CrossEncoder
-
+from src.indexing.tokenizer import tokenize
 class ProductionRetriever:
     def __init__(
         self, 
@@ -45,7 +45,7 @@ class ProductionRetriever:
 
     def sparse_search(self, query: str, top_k: int = 20) -> list[dict]:
         """Performs keyword search in BM25."""
-        tokenized_query = query.lower().split(" ")
+        tokenized_query = tokenize(query)
         scores = self.bm25_index.get_scores(tokenized_query)
         top_indices = np.argsort(scores)[::-1][:top_k]
         

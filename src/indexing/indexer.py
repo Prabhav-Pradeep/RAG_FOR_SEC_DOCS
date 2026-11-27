@@ -5,7 +5,7 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from rank_bm25 import BM25Okapi
-
+from src.indexing.tokenizer import tokenize
 def build_indices():
     chunks_path = "data/processed/final_chunks.json"
     print(f"Loading chunks from {chunks_path}...")
@@ -31,7 +31,7 @@ def build_indices():
     # PART B: THE SPARSE KEYWORD INDEX (BM25)
     # ==========================================
     print("Building BM25 keyword index...")
-    tokenized_texts = [text.lower().split(" ") for text in texts]
+    tokenized_texts = [tokenize(text) for text in texts]
     bm25_index = BM25Okapi(tokenized_texts)
 
     # ==========================================

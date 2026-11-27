@@ -1,15 +1,15 @@
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from transformers import AutoTokenizer
+from tokenizers import Tokenizer
 
 # Tables are measured with the EMBEDDING model's tokenizer, because its 512-token
 # limit is what silently truncates long chunks. 450 leaves room for the query when
 # the cross-encoder reranker reads (query + chunk) together.
-_bge_tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
+# (`tokenizers` is the lightweight library underneath transformers: same counts, loads in <1s.)
+_bge_tokenizer = Tokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
 TABLE_MAX_TOKENS = 450
 
 
 def count_tokens(text: str) -> int:
-    return len(_bge_tokenizer.encode(text, add_special_tokens=False))
+    return len(_bge_tokenizer.encode(text, add_special_tokens=False).ids)
 
 
 def build_table_header(metadata: dict, caption: str) -> str:
@@ -58,6 +58,9 @@ def split_table_lines(header: str, lines: list, max_tokens: int = TABLE_MAX_TOKE
     return [header + "\n" + "\n".join(piece) for piece in pieces]
 
 def hybrid_chunker(parsed_blocks: list, chunk_size: int = 400, chunk_overlap: int = 50) -> list:
+    # Imported here, not at the top: this import takes ~45s, and only text chunking needs it
+    from langchain_text_splitters import RecursiveCharacterTextSplitter
+
     text_splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
         encoding_name="cl100k_base", 
         chunk_size=chunk_size, 

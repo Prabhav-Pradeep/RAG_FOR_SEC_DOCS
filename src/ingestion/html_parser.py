@@ -12,6 +12,10 @@ from src.ingestion.table_cleaning import RawTableMatcher, clean_table
 BOILERPLATE_MIN_REPEATS = 10
 BOILERPLATE_MAX_LENGTH = 100
 
+# Table caption = the last CAPTION_PARTS text elements before a table, each cut to this many chars
+CAPTION_PARTS = 2
+CAPTION_MAX_CHARS_PER_PART = 200
+
 
 def combine_headers(header_rows: list) -> list:
     """
@@ -146,9 +150,26 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
     # (iv is listed first so "IV" isn't matched as just "I")
     part_pattern = re.compile(r"^part\s+(iv|i{1,3})\b", re.IGNORECASE)
 
+    # Table captions: SEC tables are preceded by a title + units/description, e.g.
+    #   'CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)'
+    #   '(In millions, except number of shares ...)'
+    recent_texts = []        # the last few text elements since the previous table
+    last_caption = ""        # caption of the previous table
+    prev_was_table = False   # a table directly after a table is a continuation (same caption)
+
     for element in elements:
         category = element.category
         clean_text = str(element).strip()
+
+        # 0. Work out this table's caption (or remember text that might become one)
+        if category == "Table":
+            table_caption = last_caption if prev_was_table else " ".join(recent_texts)
+            last_caption = table_caption
+            prev_was_table = True
+            recent_texts = []
+        elif category != "Image" and clean_text:
+            recent_texts = (recent_texts + [clean_text[:CAPTION_MAX_CHARS_PER_PART]])[-CAPTION_PARTS:]
+            prev_was_table = False
 
         # 1. Update our bookmarks if we hit a new Part or Item heading
         if category in ["Title", "NarrativeText", "UncategorizedText"] and len(clean_text) < 150:
@@ -195,6 +216,7 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
                 parsed_blocks.append({
                     "type": "table",
                     "content": table_rows_to_text(header_rows, body_rows),
+                    "caption": table_caption,
                     "metadata": block_metadata
                 })
                 continue
@@ -213,6 +235,7 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
                         parsed_blocks.append({
                             "type": "table",
                             "content": markdown_table,
+                            "caption": table_caption,
                             "metadata": block_metadata # The table gets tagged with the section too!
                         })
                 except Exception as e:

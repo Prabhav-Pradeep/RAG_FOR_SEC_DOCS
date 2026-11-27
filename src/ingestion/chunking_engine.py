@@ -1,4 +1,61 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from transformers import AutoTokenizer
+
+# Tables are measured with the EMBEDDING model's tokenizer, because its 512-token
+# limit is what silently truncates long chunks. 450 leaves room for the query when
+# the cross-encoder reranker reads (query + chunk) together.
+_bge_tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
+TABLE_MAX_TOKENS = 450
+
+
+def count_tokens(text: str) -> int:
+    return len(_bge_tokenizer.encode(text, add_special_tokens=False))
+
+
+def build_table_header(metadata: dict, caption: str) -> str:
+    """
+    One line of context put on top of EVERY piece of a table, so a piece from the
+    middle still says which filing and which table it belongs to:
+    'AAPL 10-Q, period ended 2026-06-27 | Part I, Item 1 | CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS ...'
+    """
+    parts = [
+        f"{metadata.get('ticker', '')} {metadata.get('form', '')}, period ended {metadata.get('period', '')}",
+        metadata.get("section", ""),
+        caption,
+    ]
+    return " | ".join(p for p in parts if p)
+
+
+def split_table_lines(header: str, lines: list, max_tokens: int = TABLE_MAX_TOKENS) -> list:
+    """
+    Greedy packing: fill a piece with lines until the next line would push it over
+    max_tokens, then start a new piece. EVERY piece starts with the header.
+
+    header = 'AAPL 10-Q ... | CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS ...'
+    lines  = ['Net sales: Products: ...', 'Net sales: Services: ...', ...]
+        -> ['<header>\\nline1\\nline2\\n...', '<header>\\nline9\\nline10\\n...', ...]
+
+    A single line that is longer than max_tokens on its own just gets a piece to itself.
+    """
+    pieces = []          # finished pieces, each a list of lines
+    current = []         # lines in the piece being built right now
+    current_tokens = count_tokens(header)
+
+    for line in lines:
+        line_tokens = count_tokens(line)
+        if current and current_tokens+line_tokens>max_tokens:
+            pieces.append(current)
+            current = []
+            current_tokens = count_tokens(header)
+        current_tokens+=line_tokens
+        current.append(line)
+        
+
+    # The last piece is still in `current` after the loop
+    if current:
+        pieces.append(current)
+
+    return [header + "\n" + "\n".join(piece) for piece in pieces]
 
 def hybrid_chunker(parsed_blocks: list, chunk_size: int = 400, chunk_overlap: int = 50) -> list:
     text_splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
@@ -19,13 +76,18 @@ def hybrid_chunker(parsed_blocks: list, chunk_size: int = 400, chunk_overlap: in
             continue
             
         if block_type == "table":
-            metadata_copy = metadata.copy()
-            metadata_copy["chunk_type"] = "table"
-            
-            final_chunks.append({
-                "page_content": content,
-                "metadata": metadata_copy
-            })
+            header = build_table_header(metadata, block.get("caption", ""))
+            pieces = split_table_lines(header, content.split("\n"))
+
+            for piece_number, piece in enumerate(pieces, start=1):
+                metadata_copy = metadata.copy()
+                metadata_copy["chunk_type"] = "table"
+                metadata_copy["table_piece"] = f"{piece_number}/{len(pieces)}"
+
+                final_chunks.append({
+                    "page_content": piece,
+                    "metadata": metadata_copy
+                })
             
         elif block_type == "text":
             split_texts = text_splitter.split_text(content)

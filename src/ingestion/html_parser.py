@@ -1,8 +1,35 @@
 import re
 import os
+from collections import Counter
 import pandas as pd
 from io import StringIO
 from unstructured.partition.html import partition_html
+
+# Boilerplate filter: a short text block whose text (ignoring digits) repeats
+# this many times in one filing is a page header/footer, e.g. "Apple Inc. | Q3 2026 Form 10-Q | 6"
+BOILERPLATE_MIN_REPEATS = 10
+BOILERPLATE_MAX_LENGTH = 100
+
+
+def remove_repeated_boilerplate(blocks: list) -> list:
+    """Drops short text blocks that repeat across a filing once digits are ignored."""
+    def key(block):
+        return re.sub(r"\d", "", block["content"]).strip()
+
+    counts = Counter(key(b) for b in blocks if b["type"] == "text")
+
+    kept = []
+    for b in blocks:
+        is_boilerplate = (
+            b["type"] == "text"
+            and len(b["content"]) < BOILERPLATE_MAX_LENGTH
+            and counts[key(b)] >= BOILERPLATE_MIN_REPEATS
+        )
+        if not is_boilerplate:
+            kept.append(b)
+
+    print(f"Removed {len(blocks) - len(kept)} boilerplate blocks (page headers/footers)")
+    return kept
 
 def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
     """
@@ -83,7 +110,8 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
                 except Exception:
                     continue
 
-    return parsed_blocks
+    # Second pass: needs the whole filing to count repeats, so it can't run inside the loop
+    return remove_repeated_boilerplate(parsed_blocks)
 if __name__ == "__main__":
     test_file = "data/raw_filings/0000320193_000032019325000079_aapl-20250927.htm" 
     dummy_metadata = {

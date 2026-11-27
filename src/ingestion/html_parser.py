@@ -4,11 +4,18 @@ from collections import Counter
 import pandas as pd
 from io import StringIO
 from unstructured.partition.html import partition_html
+import logging
+from src.ingestion.table_cleaning import RawTableMatcher, clean_table
 
 # Boilerplate filter: a short text block whose text (ignoring digits) repeats
 # this many times in one filing is a page header/footer, e.g. "Apple Inc. | Q3 2026 Form 10-Q | 6"
 BOILERPLATE_MIN_REPEATS = 10
 BOILERPLATE_MAX_LENGTH = 100
+
+
+def table_rows_to_text(header_rows: list, body_rows: list) -> str:
+    # TEMPORARY placeholder, step C replaces this: one " | "-separated line per row
+    return "\n".join(" | ".join(row) for row in header_rows + body_rows)
 
 
 def remove_repeated_boilerplate(blocks: list) -> list:
@@ -38,7 +45,9 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
     """
     print(f"Parsing: {filepath}...")
     elements = partition_html(filename=filepath)
-    
+    with open(filepath, encoding="utf-8") as f:
+        table_matcher = RawTableMatcher(f.read())
+
     parsed_blocks = []
     # Two running bookmarks: item numbers restart in each Part
     # (10-Q Part I Item 2 = MD&A, Part II Item 2 = share buybacks)
@@ -92,6 +101,19 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
                 
         # 4. Handle Tables
         elif category == "Table":
+            # Preferred path: rebuild the table from the ORIGINAL html (keeps colspan alignment)
+            raw_table = table_matcher.match(clean_text)
+            cleaned = clean_table(raw_table) if raw_table else None
+            if cleaned:
+                header_rows, body_rows = cleaned
+                parsed_blocks.append({
+                    "type": "table",
+                    "content": table_rows_to_text(header_rows, body_rows),
+                    "metadata": block_metadata
+                })
+                continue
+
+            # Fallback: unstructured's simplified html (misaligned columns, but better than nothing)
             table_html = element.metadata.text_as_html
             if table_html:
                 try:
@@ -107,8 +129,12 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
                             "content": markdown_table,
                             "metadata": block_metadata # The table gets tagged with the section too!
                         })
-                except Exception:
+                except Exception as e:
+                    logging.warning(f"Dropped a table in {filepath}: {e}")
                     continue
+
+    if table_matcher.unmatched:
+        logging.warning(f"{table_matcher.unmatched} table(s) in {filepath} had no raw-HTML match; used fallback")
 
     # Second pass: needs the whole filing to count repeats, so it can't run inside the loop
     return remove_repeated_boilerplate(parsed_blocks)

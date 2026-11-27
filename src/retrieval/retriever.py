@@ -4,6 +4,9 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer, CrossEncoder
 from src.indexing.tokenizer import tokenize
+from src.retrieval.fusion import reciprocal_rank_fusion
+
+
 class ProductionRetriever:
     def __init__(
         self, 
@@ -56,23 +59,12 @@ class ProductionRetriever:
 
     def reciprocal_rank_fusion(self, dense_res: list, sparse_res: list, k: int = 60, top_n: int = 20) -> list[dict]:
         """Combines dense and sparse search rankings using Reciprocal Rank Fusion (RRF)."""
-        rrf_scores = {}
-        
-        # Score Dense Results
-        for item in dense_res:
-            doc_id = item["doc_id"]
-            rank = item["dense_rank"]
-            rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + (1.0 / (k + rank))
-            
-        # Score Sparse Results
-        for item in sparse_res:
-            doc_id = item["doc_id"]
-            rank = item["sparse_rank"]
-            rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + (1.0 / (k + rank))
-            
-        # Sort by combined RRF score
-        sorted_docs = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)[:top_n]
-        
+        # Both result lists are already in rank order (best first)
+        sorted_docs = reciprocal_rank_fusion(
+            [[item["doc_id"] for item in dense_res], [item["doc_id"] for item in sparse_res]],
+            k=k, top_n=top_n,
+        )
+
         fused_results = []
         for doc_id, score in sorted_docs:
             fused_results.append({

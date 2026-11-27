@@ -26,43 +26,51 @@ def get_tags(data:dict) -> list:
         if(data["filings"]["recent"]["form"][i] in ["10-K","10-Q"]):
             accessionNumber = data["filings"]["recent"]["accessionNumber"][i]
             primaryDocument = data["filings"]["recent"]["primaryDocument"][i]
+            form = data["filings"]["recent"]["form"][i]
+            reportDate = data["filings"]["recent"]["reportDate"][i]
             info = {
                 "accessionNumber":accessionNumber,
-                "primaryDocument":primaryDocument
+                "primaryDocument":primaryDocument,
+                "form": form,
+                "reportDate": reportDate
             }
             results.append(info)
     return results
 def download_htms(results:list,cik:str,save_dir: str = "data/raw_filings") -> list:
     os.makedirs(save_dir, exist_ok=True)
-    saved_file_paths = []
+    final_htm_obj = []
     for item in results:
         
         accession = item["accessionNumber"]
         primary = item["primaryDocument"]
+
+        formtype = item["form"]
+        reportdate = item["reportDate"]
+
         accession = accession.replace("-","")
         filename = f"{cik}_{accession}_{primary}"
         filepath = os.path.join(save_dir, filename)
         
-        if os.path.exists(filepath):
-            print(f"Skipping (already downloaded): {filepath}")
-            saved_file_paths.append(filepath)
-            continue
-        time.sleep(0.12)
-        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{primary}"
-        response = requests.get(url,headers = header)
-        if response.status_code == 200:
-            filename = f"{cik}_{accession}_{primary}"
-            filepath = os.path.join(save_dir, filename)
-            
-            with open(filepath, "w", encoding="utf-8") as f:
-                f.write(response.text)
-                
-            saved_file_paths.append(filepath)
-            print(f"Saved: {filepath}")
+        if not os.path.exists(filepath):
+            time.sleep(0.12)
+            url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{primary}"
+            response = requests.get(url,headers = header)
+            if response.status_code == 200:                
+                with open(filepath, "w", encoding="utf-8") as f:
+                    f.write(response.text)
+                    
+                print(f"Saved: {filepath}")
+            else:
+                raise Exception(f"Failed to fetch {url}: {response.status_code}")
         else:
-            raise Exception(f"Failed to fetch {url}: {response.status_code}")
-            
-    return saved_file_paths
+            print(f"Skipping {filepath}")
+        htm_op = {
+                "file_path":filepath,
+                "formtype":formtype,
+                "reportdate":reportdate
+            }
+        final_htm_obj.append(htm_op)
+    return final_htm_obj
 
 if __name__ == "__main__":
     target_ticker = "AAPL"

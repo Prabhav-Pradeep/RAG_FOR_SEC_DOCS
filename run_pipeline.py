@@ -30,19 +30,21 @@ def main():
         filing_links = get_tags(company_data)[:2] 
         
         # download_htms handles rate limiting and deduplication!
-        saved_filepaths = download_htms(filing_links, cik)
+        filepath_plus_meta_obj = download_htms(filing_links, cik)
         
         # ---------------------------------------------------------
         # STEP 2 & 3: Parse, Validate, and Chunk
         # ---------------------------------------------------------
-        for filepath in saved_filepaths:
+        for obj in filepath_plus_meta_obj:
+            filepath = obj["file_path"]
             logging.info(f"Processing file: {filepath}")
-            
+            form_type = obj["formtype"]
+            report_date = obj["reportdate"]
             # Create document-level metadata
             doc_metadata = {
                 "ticker": ticker,
-                "form": "10-K/Q",  # You can parse this from the filename later
-                "year": "2023"     # You can parse this from the filename later
+                "form": form_type,  
+                "period": report_date 
             }
             
             # Parse the HTML into blocks (keeps tables intact)

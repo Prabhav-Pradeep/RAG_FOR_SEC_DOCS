@@ -31,7 +31,7 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
         # 2. Build the combined metadata dictionary for this specific block
         block_metadata = {
             "ticker": doc_metadata.get("ticker"),
-            "year": doc_metadata.get("year"),
+            "period": doc_metadata.get("period"),
             "form": doc_metadata.get("form"),
             "section": current_item_section  # Dynamically assigned!
         }
@@ -69,7 +69,7 @@ if __name__ == "__main__":
     test_file = "data/raw_filings/0000320193_000032019325000079_aapl-20250927.htm" 
     dummy_metadata = {
         "ticker": "AAPL",
-        "year": "2023",
+        "period": "2025-09-27",
         "form": "10-K"
     }
     if os.path.exists(test_file):

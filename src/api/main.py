@@ -1,13 +1,3 @@
-import sys
-from pathlib import Path
-import types
-
-# 1. Fix paths and patch the Ragas bug so the server boots cleanly
-sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
-dummy = types.ModuleType("langchain_community.chat_models.vertexai")
-dummy.ChatVertexAI = type("ChatVertexAI", (object,), {})
-sys.modules["langchain_community.chat_models.vertexai"] = dummy
-
 from fastapi import FastAPI
 from pydantic import BaseModel
 from src.retrieval.retriever import ProductionRetriever

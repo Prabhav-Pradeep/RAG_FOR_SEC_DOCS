@@ -106,7 +106,7 @@ if __name__ == "__main__":
     retrieved_hits = retriever.retrieve(query, final_top_k=3)
 
     # 4. Generate Answer
-    print("Generating grounded answer with GPT-4o-mini...")
+    print(f"Generating grounded answer with {generator.model_name}...")
     result = generator.generate_answer(query, retrieved_hits)
 
     print("\n" + "="*50)

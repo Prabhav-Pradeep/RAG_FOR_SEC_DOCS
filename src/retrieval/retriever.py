@@ -33,8 +33,9 @@ class ProductionRetriever:
 
     def dense_search(self, query: str, top_k: int = 20) -> list[dict]:
         """Performs vector similarity search in FAISS."""
-        query_vector = self.bi_encoder.encode([query], convert_to_numpy=True)
-        distances, indices = self.faiss_index.search(query_vector, top_k)
+        instruction = "Represent this sentence for searching relevant passages: "
+        query_vector = self.bi_encoder.encode([instruction+query], convert_to_numpy=True, normalize_embeddings=True)
+        similarities, indices = self.faiss_index.search(query_vector, top_k)
         
         results = []
         for rank, idx in enumerate(indices[0]):

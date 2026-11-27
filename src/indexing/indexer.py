@@ -21,10 +21,10 @@ def build_indices():
     model = SentenceTransformer("BAAI/bge-small-en-v1.5")
     
     print("Generating dense vector embeddings... (this takes a few seconds)")
-    embeddings = model.encode(texts, convert_to_numpy=True, show_progress_bar=True)
+    embeddings = model.encode(texts, convert_to_numpy=True, show_progress_bar=True, normalize_embeddings=True)
     
     dimension = embeddings.shape[1] # For this model, it's 384
-    faiss_index = faiss.IndexFlatL2(dimension)
+    faiss_index = faiss.IndexFlatIP(dimension)
     faiss_index.add(embeddings)
 
     # ==========================================

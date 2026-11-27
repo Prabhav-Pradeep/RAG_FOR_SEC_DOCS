@@ -10,3 +10,6 @@ data/
 
 # OS Files
 .DS_Store
+
+# Secrets
+.env

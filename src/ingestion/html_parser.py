@@ -12,6 +12,12 @@ from src.ingestion.table_cleaning import RawTableMatcher, clean_table
 BOILERPLATE_MIN_REPEATS = 10
 BOILERPLATE_MAX_LENGTH = 100
 
+# Section headings. "ITEM 1A. RISK FACTORS" / "Item 1." -> captures "1A" / "1"
+ITEM_HEADING = re.compile(r"^item\s+([0-9a-z]+)\.", re.IGNORECASE)
+# "PART I", "PART II - OTHER INFORMATION", "PART IV" -> captures the numeral
+# (iv is listed first so "IV" isn't matched as just "I")
+PART_HEADING = re.compile(r"^part\s+(iv|i{1,3})\b", re.IGNORECASE)
+
 # Table caption = the last CAPTION_PARTS text elements before a table, each cut to this many chars
 CAPTION_PARTS = 2
 CAPTION_MAX_CHARS_PER_PART = 200
@@ -144,11 +150,8 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
     current_part = None
     current_item = None
 
-    # Regex to catch headers like "ITEM 1A. RISK FACTORS" or "Item 1."
-    item_pattern = re.compile(r"^item\s+([0-9a-z]+)\.", re.IGNORECASE)
-    # Regex to catch "PART I", "PART II - OTHER INFORMATION", "PART IV"
-    # (iv is listed first so "IV" isn't matched as just "I")
-    part_pattern = re.compile(r"^part\s+(iv|i{1,3})\b", re.IGNORECASE)
+    item_pattern = ITEM_HEADING
+    part_pattern = PART_HEADING
 
     # Table captions: SEC tables are preceded by a title + units/description, e.g.
     #   'CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)'

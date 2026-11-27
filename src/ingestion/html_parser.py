@@ -13,9 +13,95 @@ BOILERPLATE_MIN_REPEATS = 10
 BOILERPLATE_MAX_LENGTH = 100
 
 
+def combine_headers(header_rows: list) -> list:
+    """
+    Turns the header rows into ONE name per column, by joining each column's
+    header cells top to bottom (skip empty cells, and skip a cell equal to the one above it).
+
+    [['', 'Three Months Ended', 'Nine Months Ended'],
+     ['', 'June 27, 2026',      'June 27, 2026']]
+        -> ['', 'Three Months Ended June 27, 2026', 'Nine Months Ended June 27, 2026']
+
+    No header rows -> [].
+    """
+    if not header_rows:
+        return []
+
+    column_names = []
+    for column in zip(*header_rows):   # column = that column's cells, top to bottom, e.g. ('', 'Three Months Ended', 'June 27, 2026')
+        parts = []
+        for cell in column:
+            if cell and (not parts or cell != parts[-1]):
+                parts.append(cell)
+        column_names.append(" ".join(parts))
+    return column_names
+
+
+def row_to_line(row: list, column_names: list, parent: str = "") -> str:
+    """
+    One body row -> one self-describing line. Each value is tagged with its column name.
+    row[0] is the row label; row[1:] are the values. Empty values are skipped.
+
+    row          = ['Products', '$78,678', '', '$272,629']
+    column_names = ['', 'Three Months Ended June 27, 2026', 'Three Months Ended June 28, 2025', 'Nine Months Ended June 27, 2026']
+    parent       = 'Net sales:'
+        -> 'Net sales: Products: Three Months Ended June 27, 2026: $78,678; Nine Months Ended June 27, 2026: $272,629'
+
+    If column_names is empty (table had no header), just list the values:
+        -> 'Products: $78,678, $272,629'
+    """
+    label = row[0].rstrip(":")
+    if parent:
+        label = f"{parent} {label}"
+
+    values = []
+    for j in range(1, len(row)):   # j = column index of each value (skipping the label column 0)
+        value = row[j]
+        if value=='':
+            continue
+        else:
+            if len(column_names)!=0:
+                values.append(f"{column_names[j]}: {value}")
+            else:
+                values.append(value)
+    separator = "; " if column_names else ", "
+    return f"{label}: " + separator.join(values)
+
+
+NUMERIC_CELL = re.compile(r"[$(]*[\d,.]+\)?%?")   # $78,678  /  (1,234)  /  36.5%  /  2026
+
+
 def table_rows_to_text(header_rows: list, body_rows: list) -> str:
-    # TEMPORARY placeholder, step C replaces this: one " | "-separated line per row
-    return "\n".join(" | ".join(row) for row in header_rows + body_rows)
+    """
+    Whole table -> text, one self-describing line per body row.
+
+    A "parent" row has a label but no values (e.g. 'Net sales:'). It isn't written
+    as its own line; instead its label is prefixed to the rows under it:
+        ['Net sales:', '', '']          -> (remembered as parent)
+        ['Products', '$78,678', ...]    -> 'Net sales: Products: Three Months Ended ...: $78,678; ...'
+    """
+    column_names = combine_headers(header_rows)
+
+    # No header rows, but the first body row has no numeric values -> it IS the header
+    # (pandas missed it), e.g. ['Periods', 'Total Number of Shares Purchased', ...]
+    if not column_names and body_rows:
+        first = body_rows[0]
+        if not any(NUMERIC_CELL.fullmatch(cell) for cell in first[1:]):
+            column_names = first
+            body_rows = body_rows[1:]
+
+    lines = []
+    parent = ""
+    for row in body_rows:
+        if row[0] and all(v == '' for v in row[1:]):
+            parent= row[0]
+            continue
+        else:
+            lines.append(row_to_line(row, column_names, parent))
+        if row[0].startswith("Total"):
+            parent = ""
+
+    return "\n".join(lines)
 
 
 def remove_repeated_boilerplate(blocks: list) -> list:

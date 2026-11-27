@@ -7,7 +7,7 @@ from src.ingestion.sec_downloader import get_CIK_ticker, get_company_info, get_t
 from src.ingestion.html_parser import parse_sec_html
 from src.ingestion.validation import validate_parsed_document
 from src.ingestion.chunking_engine import hybrid_chunker
-
+from src.indexing.indexer import build_indices
 # Set up clean logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 
@@ -69,14 +69,17 @@ def main():
     # We save this to disk so Phase 3 (Embeddings) can just load it 
     # instantly without waiting for the whole pipeline to run again.
     output_dir = "data/processed"
-    os.makedirs(output_dir, exist_ok=True)
-    output_file = os.path.join(output_dir, "final_chunks.json")
-    
-    with open(output_file, "w", encoding="utf-8") as f:
-        json.dump(all_final_chunks, f, indent=4)
+    if len(all_final_chunks)==0:
+        raise RuntimeError("Pipeline produced 0 chunks; leaving existing chunks and index untouched")
+    else:
+        os.makedirs(output_dir, exist_ok=True)
+        output_file = os.path.join(output_dir, "final_chunks.json")
         
-    logging.info(f"=== PIPELINE COMPLETE ===")
-    logging.info(f"Saved a total of {len(all_final_chunks)} chunks to {output_file}")
-
+        with open(output_file, "w", encoding="utf-8") as f:
+            json.dump(all_final_chunks, f, indent=4)
+            
+        logging.info(f"=== PIPELINE COMPLETE ===")
+        logging.info(f"Saved a total of {len(all_final_chunks)} chunks to {output_file}")
+        build_indices()
 if __name__ == "__main__":
     main()

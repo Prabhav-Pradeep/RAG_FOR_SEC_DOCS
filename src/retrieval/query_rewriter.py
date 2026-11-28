@@ -37,33 +37,58 @@ def _date_text(d: date) -> str:
     return f"{d:%B} {d.day}, {d.year}"     # "June 27, 2026", as filings write dates
 
 
-# (pattern, function(match, calendar) -> filing wording or None). Most specific first:
-# "in the first nine months of fiscal 2026" must not be caught by the plain "in fiscal 2026" rule.
-def _rule(period_key, template):
+# Building blocks for the many ways people write a fiscal year / quarter:
+#   "fiscal 2026", "fiscal year 2026", "FY2026", "FY 2026", "FY26"
+_FY = r"(?:fiscal(?: year)?\s+|FY\s?)((?:19|20)?\d{2})"
+#   "Q3", "the third quarter", "third quarter"
+_ORDINALS = {"first": "1", "second": "2", "third": "3", "fourth": "4"}
+_Q = r"(?:Q([1-4])|(?:the\s+)?(first|second|third|fourth)\s+quarter)"
+
+
+def _fiscal_year(text: str) -> int:
+    year = int(text)
+    return year + 2000 if year < 100 else year      # "26" -> 2026
+
+
+def _quarter(groups) -> str:
+    number, word = groups[0], groups[1]
+    return number or _ORDINALS[word.lower()]
+
+
+def _rule(period_key, template, year_group=-1):
+    """A rewrite rule: which calendar entry the match refers to, and the filing wording to use."""
     def apply(match, calendar):
         groups = match.groups()
-        fiscal_year = int(groups[-1])
-        key = (fiscal_year, period_key(groups))
+        key = (_fiscal_year(groups[year_group]), period_key(groups))
         if key not in calendar:
             return None                  # unknown period: leave the question unchanged
         return template.format(date=_date_text(calendar[key]))
     return apply
 
 
+def _quarter_key(groups):
+    q = _quarter(groups)
+    return "FY" if q == "4" else f"Q{q}"           # Q4 ends on the fiscal year-end
+
+
+# (pattern, rule). Order matters, most specific first: "in the first nine months of fiscal 2026"
+# must not be caught by the plain "in fiscal 2026" rule.
 _RULES = [
-    (re.compile(r"\bin the first nine months of fiscal (\d{4})", re.I),
+    (re.compile(rf"\b(?:in|during|for) the first nine months of {_FY}\b", re.I),
      _rule(lambda g: "Q3", "for the nine months ended {date}")),
-    (re.compile(r"\bin the first half of fiscal (\d{4})", re.I),
+    (re.compile(rf"\b(?:in|during|for) the first half of {_FY}\b", re.I),
      _rule(lambda g: "Q2", "for the six months ended {date}")),
-    (re.compile(r"\bat the end of Q([1-3]) of fiscal (\d{4})", re.I),
-     _rule(lambda g: f"Q{g[0]}", "as of {date}")),
-    (re.compile(r"\bin Q([1-3]) of fiscal (\d{4})", re.I),
-     _rule(lambda g: f"Q{g[0]}", "for the three months ended {date}")),
-    (re.compile(r"\bin Q4 of fiscal (\d{4})", re.I),          # Q4 ends on the fiscal year-end
-     _rule(lambda g: "FY", "for the three months ended {date}")),
-    (re.compile(r"\bat the end of fiscal (\d{4})", re.I),
+    (re.compile(rf"\b(?:at|as of) the end of {_Q}(?:\s+of)?\s+{_FY}\b", re.I),
+     _rule(_quarter_key, "as of {date}")),
+    # "in Q3 of fiscal 2026", "in the third quarter of FY26", "in Q3 FY2026"
+    (re.compile(rf"\b(?:in|during|for) {_Q}(?:\s+of)?\s+{_FY}\b", re.I),
+     _rule(_quarter_key, "for the three months ended {date}")),
+    # "in FY2026 Q3"
+    (re.compile(rf"\b(?:in|during|for) {_FY}\s+Q([1-4])\b", re.I),
+     _rule(lambda g: "FY" if g[1] == "4" else f"Q{g[1]}", "for the three months ended {date}", year_group=0)),
+    (re.compile(rf"\b(?:at|as of) the end of {_FY}\b", re.I),
      _rule(lambda g: "FY", "as of {date}")),
-    (re.compile(r"\bin fiscal (\d{4})", re.I),
+    (re.compile(rf"\b(?:in|during|for) {_FY}\b", re.I),
      _rule(lambda g: "FY", "for the fiscal year ended {date}")),
 ]
 

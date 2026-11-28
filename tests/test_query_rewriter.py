@@ -57,6 +57,28 @@ def test_specific_rule_wins_over_plain_fiscal_year():
     assert "nine months ended June 27, 2026" in result
 
 
+def test_common_ways_of_writing_a_fiscal_quarter_all_map_to_the_same_period():
+    expected = "revenue for the three months ended June 27, 2026?"
+    for question in ["revenue in Q3 of fiscal 2026?", "revenue in Q3 FY26?", "revenue in Q3 FY2026?",
+                     "revenue in the third quarter of fiscal year 2026?", "revenue during FY2026 Q3?"]:
+        assert rewrite_periods(question, CALENDAR) == expected, question
+
+
+def test_two_digit_fiscal_year():
+    assert rewrite_periods("revenue in fiscal 26?", CALENDAR) == "revenue for the fiscal year ended September 26, 2026?"
+
+
+def test_fourth_quarter_ends_on_the_fiscal_year_end():
+    assert rewrite_periods("revenue in Q4 of fiscal 2026?", CALENDAR) == (
+        "revenue for the three months ended September 26, 2026?"
+    )
+
+
+def test_calendar_year_and_non_question_mentions_are_not_rewritten():
+    for text in ["in 2026 we grew", "The fiscal year 2026 results"]:
+        assert rewrite_periods(text, CALENDAR) == text
+
+
 def test_unknown_period_is_left_unchanged():
     question = "What was Apple's revenue in Q3 of fiscal 2031?"
     assert rewrite_periods(question, CALENDAR) == question

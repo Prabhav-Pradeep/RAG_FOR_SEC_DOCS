@@ -1,0 +1,647 @@
+set,id,question,category,gold_in_top3,outcome,answer
+exact,total net sales|2023-10-01|2024-09-28,"What was Apple's total net sales for the fiscal year ended September 28, 2024?",,True,correct,"According to the provided context, Apple's total net sales for the fiscal year ended September 28, 2024, can be found in the following section:
+
+[Chunk 252 | Section: Net sales: Total net sales]
+
+The relevant data is as follows:
+
+* Years Ended September 28, 2024: $391,035"
+exact,total net sales|2024-09-29|2025-06-28,"What was Apple's total net sales for the nine months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's total net sales for the nine months ended June 28, 2025, was $313,695 million. 
+
+[Chunk 373 | Section 1]"
+exact,total net sales|2025-03-30|2025-06-28,"What was Apple's total net sales for the three months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's total net sales for the three months ended June 28, 2025, was $94,036 [Chunk 373 | Part I, Item 2]."
+exact,total net sales|2024-09-29|2025-09-27,"What was Apple's total net sales for the fiscal year ended September 27, 2025?",,True,correct,"According to the provided context, Apple's total net sales for the fiscal year ended September 27, 2025, can be found in [Chunk 252 | Part II, Item 8 | CONSOLIDATED STATEMENTS OF OPERATIONS].
+
+The total net sales for the fiscal year ended September 27, 2025, is $416,161 million."
+exact,total net sales|2025-09-28|2026-06-27,"What was Apple's total net sales for the nine months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's total net sales for the nine months ended June 27, 2026, was $364,357 million.
+
+[Chunk 365 | Part I, Item 2 | Segment Operating Performance]"
+exact,total net sales|2026-03-29|2026-06-27,"What was Apple's total net sales for the three months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's total net sales for the three months ended June 27, 2026, was $109,417 million [Chunk 365 | Part I, Item 2]."
+exact,total net sales|2025-09-28|2026-09-26,"What was Apple's total net sales for the fiscal year ended September 26, 2026?",,True,correct,"According to the provided context, Apple's total net sales for the fiscal year ended September 26, 2026, is $478,834.
+
+[Chunk 252 | Section 8]"
+exact,total cost of sales|2023-10-01|2024-09-28,"What was Apple's total cost of sales for the fiscal year ended September 28, 2024?",,True,correct,"According to the provided context, Apple's total cost of sales for the fiscal year ended September 28, 2024, is $210,352.
+
+Source: [Chunk 252 | Section 5.1]"
+exact,total cost of sales|2024-09-29|2025-06-28,"What was Apple's total cost of sales for the nine months ended June 28, 2025?",,False,refused,I cannot answer this question based on the provided SEC context.
+exact,total cost of sales|2025-03-30|2025-06-28,"What was Apple's total cost of sales for the three months ended June 28, 2025?",,False,refused,I cannot answer this question based on the provided SEC context.
+exact,total cost of sales|2024-09-29|2025-09-27,"What was Apple's total cost of sales for the fiscal year ended September 27, 2025?",,True,correct,"According to the provided context, Apple's total cost of sales for the fiscal year ended September 27, 2025, was $220,960 million.
+
+[Chunk 268 | Section 8]"
+exact,total cost of sales|2025-09-28|2026-06-27,"What was Apple's total cost of sales for the nine months ended June 27, 2026?",,False,refused,I cannot answer this question based on the provided SEC context.
+exact,total cost of sales|2026-03-29|2026-06-27,"What was Apple's total cost of sales for the three months ended June 27, 2026?",,False,refused,I cannot answer this question based on the provided SEC context.
+exact,total cost of sales|2025-09-28|2026-09-26,"What was Apple's total cost of sales for the fiscal year ended September 26, 2026?",,True,correct,"According to the provided context, Apple's total cost of sales for the fiscal year ended September 26, 2026, is $245,232.
+
+[Chunk 252 | Section 5.1]"
+exact,gross margin|2023-10-01|2024-09-28,"What was Apple's gross margin for the fiscal year ended September 28, 2024?",,True,correct,"To answer this question, we need to look at the context provided.
+
+According to [Chunk 252 | Section 2], the gross margin for the fiscal year ended September 28, 2024, is $180,683.
+
+However, the question asks for the gross margin for the fiscal year ended September 28, 2024, which is not explicitly stated in the provided context. The context only provides the gross margin for the fiscal year ended September 26, 2026, and the fiscal year ended September 27, 2025.
+
+But, we can infer that the fiscal year ended September 28, 2024, is the same as the fiscal year ended September 28, 2024, mentioned in [Chunk 252 | Section 2]. 
+
+Therefore, the answer is: $180,683 [Chunk 252 | Section 2]."
+exact,gross margin|2024-09-29|2025-06-28,"What was Apple's gross margin for the nine months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's gross margin for the nine months ended June 28, 2025, was $146,860 million [Chunk 337 | Part I, Item 1]."
+exact,gross margin|2025-03-30|2025-06-28,"What was Apple's gross margin for the three months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's gross margin for the three months ended June 28, 2025, was $43,718 million [Chunk 337 | Part I, Item 1 | Gross margin: Three Months Ended June 28, 2025]."
+exact,gross margin|2024-09-29|2025-09-27,"What was Apple's gross margin for the fiscal year ended September 27, 2025?",,False,refused,I cannot answer this question based on the provided SEC context.
+exact,gross margin|2025-09-28|2026-06-27,"What was Apple's gross margin for the nine months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's gross margin for the nine months ended June 27, 2026, was $178,782 million [Chunk 337 | Part I, Item 1 | Gross margin: Nine Months Ended June 27, 2026: $178,782]."
+exact,gross margin|2026-03-29|2026-06-27,"What was Apple's gross margin for the three months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's gross margin for the three months ended June 27, 2026, was $54,770 million [Chunk 337 | Section 1.1 | Gross margin: Three Months Ended June 27, 2026: 54,770]."
+exact,gross margin|2025-09-28|2026-09-26,"What was Apple's gross margin for the fiscal year ended September 26, 2026?",,True,correct,"To answer the question, we need to look at the relevant section in the 10-K report.
+
+According to [Chunk 252 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS], the gross margin for the fiscal year ended September 26, 2026, is as follows:
+
+Gross margin: Total net sales: Years Ended September 26, 2026: 478,834; Years Ended September 27, 2025: 416,161; Years Ended September 28, 2024: 391,035
+
+However, to find the gross margin for the fiscal year ended September 26, 2026, we need to look at the gross margin for the products and services separately.
+
+According to [Chunk 252 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS], the gross margin for the products and services are as follows:
+
+Gross margin: Products: Years Ended September 26, 2026: 215,874; Years Ended September 27, 2025: 194,116; Years Ended September 28, 2024: 185,233
+Gross margin: Services: Years Ended September 26, 2026: 29,358; Years Ended September 27, 2025: 26,844; Years Ended September 28, 2024: 25,119
+
+To find the total gross margin for the fiscal year ended September 26, 2026, we can subtract the total cost of sales from the total net sales.
+
+According to [Chunk 252 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS], the total cost of sales for the fiscal year ended September 26, 2026, is as follows:
+
+Cost of sales: Total cost of sales: Years Ended September 26, 2026: 245,232; Years Ended September 27, 2025: 220,960; Years Ended September 28, 2024: 210,352
+
+Now, we can calculate the gross margin for the fiscal year ended September 26, 2026:
+
+Gross margin: Years Ended September 26, 2026: 478,834 - 245,232 = 233,602
+
+Therefore, Apple's gross margin for the fiscal year ended September 26, 2026, is $233,602 million."
+exact,research and development expense|2023-10-01|2024-09-28,"What was Apple's research and development expense for the fiscal year ended September 28, 2024?",,True,correct,"According to the provided context, Apple's research and development expense for the fiscal year ended September 28, 2024, was $31,370 million [Chunk 223 | Part II, Item 7].
+
+Note: This answer is based solely on the provided context and does not require any external knowledge or inference."
+exact,research and development expense|2024-09-29|2025-06-28,"What was Apple's research and development expense for the nine months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's research and development expense for the nine months ended June 28, 2025, was $25,684 million. [Chunk 337 | Item 1 | Operating expenses: Research and development: Nine Months Ended June 28, 2025: $25,684]"
+exact,research and development expense|2025-03-30|2025-06-28,"What was Apple's research and development expense for the three months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's research and development expense for the three months ended June 28, 2025, was $8,866 million [Chunk 337 | Part I, Item 1 | Operating expenses: Research and development: Three Months Ended June 28, 2025: $8,866]."
+exact,research and development expense|2024-09-29|2025-09-27,"What was Apple's research and development expense for the fiscal year ended September 27, 2025?",,True,wrong_number,"According to the provided context, Apple's research and development expense for the fiscal year ended September 27, 2025, was $8,866 million.
+
+[Chunk 387 | Part I, Item 2 | Three Months Ended June 28, 2025]"
+exact,research and development expense|2025-09-28|2026-06-27,"What was Apple's research and development expense for the nine months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's research and development expense for the nine months ended June 27, 2026, was $34,035 million.
+
+[Chunk 337 | Item 1 | Operating expenses: Research and development: Nine Months Ended June 27, 2026: $34,035]"
+exact,research and development expense|2026-03-29|2026-06-27,"What was Apple's research and development expense for the three months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's research and development expense for the three months ended June 27, 2026, was $11,729 million [Chunk 387 | Part I, Item 2]."
+exact,research and development expense|2025-09-28|2026-09-26,"What was Apple's research and development expense for the fiscal year ended September 26, 2026?",,True,correct,"According to the provided context, Apple's research and development expense for the fiscal year ended September 26, 2026, was $45,765 million.
+
+[Chunk 223 | Part II, Item 7]"
+exact,"selling, general and administrative expense|2023-10-01|2024-09-28","What was Apple's selling, general and administrative expense for the fiscal year ended September 28, 2024?",,True,correct,"According to the provided context, Apple's selling, general and administrative expense for the fiscal year ended September 28, 2024, was $26,097 million. 
+
+[Chunk 252 | Part II, Item 8 | CONSOLIDATED STATEMENTS OF OPERATIONS]"
+exact,"selling, general and administrative expense|2024-09-29|2025-06-28","What was Apple's selling, general and administrative expense for the nine months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's selling, general and administrative expense for the nine months ended June 28, 2025, was $20,553 million [Chunk 387 | Section 2.1]."
+exact,"selling, general and administrative expense|2025-03-30|2025-06-28","What was Apple's selling, general and administrative expense for the three months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's selling, general and administrative expense for the three months ended June 28, 2025, was $6,650 million.
+
+[Chunk 387 | Section 2]"
+exact,"selling, general and administrative expense|2024-09-29|2025-09-27","What was Apple's selling, general and administrative expense for the fiscal year ended September 27, 2025?",,False,refused,I cannot answer this question based on the provided SEC context.
+exact,"selling, general and administrative expense|2025-09-28|2026-06-27","What was Apple's selling, general and administrative expense for the nine months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's selling, general and administrative expense for the nine months ended June 27, 2026, was $22,315 million.
+
+[Chunk 387 | Section 2.1]"
+exact,"selling, general and administrative expense|2026-03-29|2026-06-27","What was Apple's selling, general and administrative expense for the three months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's selling, general and administrative expense for the three months ended June 27, 2026, was $7,346 million [Chunk 387 | Section 2.1]."
+exact,"selling, general and administrative expense|2025-09-28|2026-09-26","What was Apple's selling, general and administrative expense for the fiscal year ended September 26, 2026?",,True,correct,"According to the provided context, Apple's selling, general and administrative expense for the fiscal year ended September 26, 2026 was $29,774.
+
+[Chunk 223 | Part II, Item 7 | Operating Expenses | Selling, general and administrative: 2026: $29,774]"
+exact,operating income|2023-10-01|2024-09-28,"What was Apple's operating income for the fiscal year ended September 28, 2024?",,True,correct,"According to the provided context, Apple's operating income for the fiscal year ended September 28, 2024, was $123,216.
+
+[Chunk 253 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS]"
+exact,operating income|2024-09-29|2025-06-28,"What was Apple's operating income for the nine months ended June 28, 2025?",,False,refused,I cannot answer this question based on the provided SEC context.
+exact,operating income|2025-03-30|2025-06-28,"What was Apple's operating income for the three months ended June 28, 2025?",,False,refused,I cannot answer this question based on the provided SEC context.
+exact,operating income|2024-09-29|2025-09-27,"What was Apple's operating income for the fiscal year ended September 27, 2025?",,True,correct,"According to the provided context, Apple's operating income for the fiscal year ended September 27, 2025, was $133,050 million.
+
+[Chunk 253 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS]"
+exact,operating income|2025-09-28|2026-06-27,"What was Apple's operating income for the nine months ended June 27, 2026?",,False,wrong_number,"To calculate Apple's operating income for the nine months ended June 27, 2026, we need to subtract total operating expenses from total net sales.
+
+Total net sales for the nine months ended June 27, 2026 is $364,357 (as stated in [Chunk 365 | Part I, Item 2 | Total net sales: Nine Months Ended June 27, 2026: $364,357]).
+
+Total operating expenses for the nine months ended June 27, 2026 is $56,350 (as stated in [Chunk 387 | Part I, Item 2 | Total operating expenses: Nine Months Ended June 27, 2026: $56,350]).
+
+Therefore, Apple's operating income for the nine months ended June 27, 2026 is $364,357 - $56,350 = $307,997.
+
+[Chunk 365 | Part I, Item 2 | Total net sales: Nine Months Ended June 27, 2026: $364,357]
+[Chunk 387 | Part I, Item 2 | Total operating expenses: Nine Months Ended June 27, 2026: $56,350]"
+exact,operating income|2026-03-29|2026-06-27,"What was Apple's operating income for the three months ended June 27, 2026?",,False,wrong_number,"To calculate Apple's operating income for the three months ended June 27, 2026, we need to subtract total operating expenses from total net sales.
+
+Total net sales for the three months ended June 27, 2026 is $109,417 [Chunk 365 | Part I, Item 2 | Three Months Ended].
+
+Total operating expenses for the three months ended June 27, 2026 is $19,075 [Chunk 387 | Part I, Item 2 | Three Months Ended].
+
+Operating income for the three months ended June 27, 2026 is:
+$109,417 (Total Net Sales) - $19,075 (Total Operating Expenses) = $90,342
+
+Therefore, Apple's operating income for the three months ended June 27, 2026 is $90,342 [Chunk 365 | Part I, Item 2 | Three Months Ended Change] and [Chunk 387 | Part I, Item 2 | Three Months Ended]."
+exact,operating income|2025-09-28|2026-09-26,"What was Apple's operating income for the fiscal year ended September 26, 2026?",,True,correct,"According to the provided context, Apple's operating income for the fiscal year ended September 26, 2026, was $158,063 million.
+
+[Chunk 253 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts)]"
+exact,provision for income taxes|2023-10-01|2024-09-28,"What was Apple's provision for income taxes for the fiscal year ended September 28, 2024?",,True,refused,"I cannot answer this question based on the provided SEC context. The context only provides information on the fiscal year ended September 26, 2026, and does not include data for the fiscal year ended September 28, 2024."
+exact,provision for income taxes|2024-09-29|2025-06-28,"What was Apple's provision for income taxes for the nine months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's provision for income taxes for the nine months ended June 28, 2025, was $15,381 million. 
+
+[Chunk 338 | Part I, Item 1 | Provision for income taxes]"
+exact,provision for income taxes|2025-03-30|2025-06-28,"What was Apple's provision for income taxes for the three months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's provision for income taxes for the three months ended June 28, 2025, was $4,597 million. 
+
+[Chunk 338 | Section 1.1]"
+exact,provision for income taxes|2024-09-29|2025-09-27,"What was Apple's provision for income taxes for the fiscal year ended September 27, 2025?",,False,refused,I cannot answer this question based on the provided SEC context.
+exact,provision for income taxes|2025-09-28|2026-06-27,"What was Apple's provision for income taxes for the nine months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's provision for income taxes for the nine months ended June 27, 2026, was $21,638 million. [Chunk 338 | Part I, Item 1 | Provision for income taxes]
+
+Additionally, the same section also provides the provision for income taxes for the nine months ended June 27, 2026, as $21,638 million in the context of Part I, Item 2. [Chunk 391 | Part I, Item 2 | Provision for income taxes]"
+exact,provision for income taxes|2026-03-29|2026-06-27,"What was Apple's provision for income taxes for the three months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's provision for income taxes for the three months ended June 27, 2026, was $6,478 million. [Chunk 338 | Part I, Item 2 | Provision for income taxes: Three Months Ended June 27, 2026: $6,478]"
+exact,provision for income taxes|2025-09-28|2026-09-26,"What was Apple's provision for income taxes for the fiscal year ended September 26, 2026?",,True,correct,"According to the provided context, Apple's provision for income taxes for the fiscal year ended September 26, 2026, was $27,062 million [Chunk 227 | Part II, Item 7]."
+exact,net income|2023-10-01|2024-09-28,"What was Apple's net income for the fiscal year ended September 28, 2024?",,True,correct,"According to the provided context, Apple's net income for the fiscal year ended September 28, 2024, was $93,736.
+
+[Chunk 264 | Section: CONSOLIDATED STATEMENTS OF CASH FLOWS]"
+exact,net income|2024-09-29|2025-06-28,"What was Apple's net income for the nine months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's net income for the nine months ended June 28, 2025, is $84,544 [Chunk 340 | Part I, Item 1]."
+exact,net income|2025-03-30|2025-06-28,"What was Apple's net income for the three months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's net income for the three months ended June 28, 2025, was $23,434 million [Chunk 340 | Part I, Item 1]."
+exact,net income|2024-09-29|2025-09-27,"What was Apple's net income for the fiscal year ended September 27, 2025?",,True,correct,"According to the provided context, Apple's net income for the fiscal year ended September 27, 2025, was $112,010 million.
+
+[Chunk 255 | Section 8 | CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME]"
+exact,net income|2025-09-28|2026-06-27,"What was Apple's net income for the nine months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's net income for the nine months ended June 27, 2026, was $101,464 million [Chunk 340 | Part I, Item 1 | Net income: Nine Months Ended June 27, 2026]."
+exact,net income|2026-03-29|2026-06-27,"What was Apple's net income for the three months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's net income for the three months ended June 27, 2026, was $29,789 million [Chunk 340 | Part I, Item 1 | Net income: Three Months Ended June 27, 2026: $29,789]."
+exact,net income|2025-09-28|2026-09-26,"What was Apple's net income for the fiscal year ended September 26, 2026?",,True,correct,"According to the provided context, Apple's net income for the fiscal year ended September 26, 2026, was $132,175 million.
+
+[Chunk 255 | Section 8.1 | CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME]"
+exact,diluted earnings per share|2023-10-01|2024-09-28,"What was Apple's diluted earnings per share for the fiscal year ended September 28, 2024?",,True,correct,"According to the provided context, Apple's diluted earnings per share for the fiscal year ended September 28, 2024, was $6.08 [Chunk 254 | Section 8]."
+exact,diluted earnings per share|2024-09-29|2025-06-28,"What was Apple's diluted earnings per share for the nine months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's diluted earnings per share for the nine months ended June 28, 2025, was $5.62 [Chunk 338 | Section 3.1]."
+exact,diluted earnings per share|2025-03-30|2025-06-28,"What was Apple's diluted earnings per share for the three months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's diluted earnings per share for the three months ended June 28, 2025, was $1.57 [Chunk 338 | Part I, Item 1]."
+exact,diluted earnings per share|2024-09-29|2025-09-27,"What was Apple's diluted earnings per share for the fiscal year ended September 27, 2025?",,True,correct,"According to the provided context, Apple's diluted earnings per share for the fiscal year ended September 27, 2025, was $7.46. [Chunk 253 | Item 8.1]"
+exact,diluted earnings per share|2025-09-28|2026-06-27,"What was Apple's diluted earnings per share for the nine months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's diluted earnings per share for the nine months ended June 27, 2026, was $6.88 [Chunk 338 | Part I, Item 1]."
+exact,diluted earnings per share|2026-03-29|2026-06-27,"What was Apple's diluted earnings per share for the three months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's diluted earnings per share for the three months ended June 27, 2026, was $2.02 [Chunk 338 | Section 3.1]."
+exact,diluted earnings per share|2025-09-28|2026-09-26,"What was Apple's diluted earnings per share for the fiscal year ended September 26, 2026?",,True,correct,"According to the provided context, Apple's diluted earnings per share for the fiscal year ended September 26, 2026, was $8.98. [Chunk 254 | Section Diluted: Years Ended September 26, 2026]"
+exact,cash generated by operating activities|2023-10-01|2024-09-28,"What was Apple's cash generated by operating activities for the fiscal year ended September 28, 2024?",,True,correct,"According to the provided context, Apple's cash generated by operating activities for the fiscal year ended September 28, 2024, was $118,254 million.
+
+[Chunk 265 | Part II, Item 8 | CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) | Changes in operating assets and liabilities: Cash generated by operating activities]"
+exact,cash generated by operating activities|2024-09-29|2025-06-28,"What was Apple's cash generated by operating activities for the nine months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's cash generated by operating activities for the nine months ended June 28, 2025, was $81,754 [Chunk 351 | Section 1.1]."
+exact,cash generated by operating activities|2024-09-29|2025-09-27,"What was Apple's cash generated by operating activities for the fiscal year ended September 27, 2025?",,True,correct,"According to the provided context, Apple's cash generated by operating activities for the fiscal year ended September 27, 2025, was $111,482 million.
+
+[Chunk 264 | Part II, Item 8 | CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions)]"
+exact,cash generated by operating activities|2025-09-28|2026-06-27,"What was Apple's cash generated by operating activities for the nine months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's cash generated by operating activities for the nine months ended June 27, 2026, was $116,996 million [Chunk 350 | Part I, Item 1 | CONDENSED CONSOLIDATED STATEMENTS OF CASH FLOWS (Unaudited) (In millions)]."
+exact,cash generated by operating activities|2025-09-28|2026-09-26,"What was Apple's cash generated by operating activities for the fiscal year ended September 26, 2026?",,True,correct,"According to the provided context, Apple's cash generated by operating activities for the fiscal year ended September 26, 2026, was $145,097 million.
+
+[Chunk 264 | CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) | Part II, Item 8]"
+exact,payments for dividends|2023-10-01|2024-09-28,"What was Apple's payments for dividends for the fiscal year ended September 28, 2024?",,True,correct,"According to the provided context, Apple's payments for dividends and dividend equivalents declared per share or RSU for the fiscal year ended September 28, 2024, was $15,234 million [Chunk 263 | Item 8.2].
+
+However, it's worth noting that this is the total amount declared, not the payments made. The context does not provide information on the actual payments made for dividends in the fiscal year ended September 28, 2024."
+exact,payments for dividends|2024-09-29|2025-06-28,"What was Apple's payments for dividends for the nine months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's payments for dividends for the nine months ended June 28, 2025, was $11,559 million [Chunk 352 | Financing activities: Payments for dividends and dividend equivalents: Nine Months Ended June 28, 2025]."
+exact,payments for dividends|2024-09-29|2025-09-27,"What was Apple's payments for dividends for the fiscal year ended September 27, 2025?",,True,wrong_number,"According to [Chunk 263 | Part II, Item 8 | CONSOLIDATED STATEMENTS OF SHAREHOLDERS’ EQUITY], Apple's payments for dividends and dividend equivalents declared per share or RSU for the fiscal year ended September 27, 2025, was $1.02."
+exact,payments for dividends|2025-09-28|2026-06-27,"What was Apple's payments for dividends for the nine months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's payments for dividends for the nine months ended June 27, 2026, was $11,778 million [Chunk 352 | Financing activities: Payments for dividends and dividend equivalents | Nine Months Ended June 27, 2026]."
+exact,payments for dividends|2025-09-28|2026-09-26,"What was Apple's payments for dividends for the fiscal year ended September 26, 2026?",,True,correct,"According to the provided context, Apple's payments for dividends and dividend equivalents for the fiscal year ended September 26, 2026, was $15,721 million [Chunk 266 | Financing activities: Payments for dividends and dividend equivalents | Years Ended September 26, 2026]."
+exact,repurchases of common stock|2023-10-01|2024-09-28,"What was Apple's repurchases of common stock for the fiscal year ended September 28, 2024?",,False,refused,I cannot answer this question based on the provided SEC context.
+exact,repurchases of common stock|2024-09-29|2025-06-28,"What was Apple's repurchases of common stock for the nine months ended June 28, 2025?",,True,correct,"According to the provided context, Apple's repurchases of common stock for the nine months ended June 28, 2025, was $70,579 million [Chunk 352 | Part I, Item 1 | Financing activities: Repurchases of common stock]."
+exact,repurchases of common stock|2024-09-29|2025-09-27,"What was Apple's repurchases of common stock for the fiscal year ended September 27, 2025?",,False,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about the repurchase programs announced in 2025 and the remaining availability under those programs as of September 26, 2026, but does not provide information about the actual repurchases made during the fiscal year ended September 27, 2025."
+exact,repurchases of common stock|2025-09-28|2026-06-27,"What was Apple's repurchases of common stock for the nine months ended June 27, 2026?",,True,correct,"According to the provided context, Apple's repurchases of common stock for the nine months ended June 27, 2026, were $62,242 million [Chunk 438 | (1)]."
+exact,repurchases of common stock|2025-09-28|2026-09-26,"What was Apple's repurchases of common stock for the fiscal year ended September 26, 2026?",,False,refused,"To answer the question, we need to analyze the share repurchase activity for the three months ended September 26, 2026.
+
+According to [Chunk 184 | Purchases of Equity Securities by the Issuer and Affiliated Purchasers | Share repurchase activity during the three months ended September 26, 2026], the total number of shares purchased during this period is:
+
+81,767 (Total: August 30, 2026 to September 26, 2026)
+
+However, to determine the total repurchases for the fiscal year ended September 26, 2026, we need to consider the share repurchase activity for the entire year.
+
+According to [Chunk 184 | Purchases of Equity Securities by the Issuer and Affiliated Purchasers | Share repurchase activity during the three months ended September 26, 2026], the share repurchase activity for the three months ended September 26, 2026, is broken down into four periods:
+
+* June 28, 2026 to August 1, 2026: 27,594 shares
+* August 2, 2026 to August 29, 2026: 6,288 shares (as part of May 2026 ASRs) + 26,820 shares (open market and privately negotiated purchases) = 33,108 shares
+* August 30, 2026 to September 26, 2026: 21,065 shares
+
+However, the total shares purchased as part of publicly announced plans or programs for the entire year is not explicitly stated in the provided context.
+
+To determine the total repurchases for the fiscal year ended September 26, 2026, we need to consider the remaining availability under the May 2025 program and the additional program announced on April 30, 2026.
+
+According to [Chunk 185 | On May 1, 2025, the Company announced a program to repurchase up to $100 billion of the Company’s common stock], the remaining availability under the May 2025 program as of September 26, 2026, is $14.0 billion.
+
+However, the total repurchases for the fiscal year ended September 26, 2026, cannot be determined based on the provided context.
+
+I cannot answer this question based on the provided SEC context."
+exact,cash and cash equivalents|None|2025-09-27,"What was Apple's cash and cash equivalents as of September 27, 2025?",,True,correct,"According to the retrieved context, Apple's cash and cash equivalents as of September 27, 2025, was $35,934 million [Chunk 258 | CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value) | Current assets: Cash and cash equivalents: September 27, 2025: $35,934]."
+exact,cash and cash equivalents|None|2026-06-27,"What was Apple's cash and cash equivalents as of June 27, 2026?",,True,correct,"According to [Context Chunk 343 | Ticker: AAPL | Form: 10-Q | Period ended: 2026-06-27 | Section: Part I, Item 1 | CONDENSED CONSOLIDATED BALANCE SHEETS (Unaudited) (In millions, except number of shares, which are reflected in thousands, and par value)], Apple's cash and cash equivalents as of June 27, 2026, were $39,544 million."
+exact,cash and cash equivalents|None|2026-09-26,"What was Apple's cash and cash equivalents as of September 26, 2026?",,True,correct,"According to the retrieved context, Apple's cash and cash equivalents as of September 26, 2026, were $36,305 million [Chunk 258 | CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value) | Current assets: Cash and cash equivalents: September 26, 2026: $36,305]."
+exact,total current assets|None|2025-09-27,"What was Apple's total current assets as of September 27, 2025?",,True,correct,"According to the provided context, Apple's total current assets as of September 27, 2025, were $147,957 million [Chunk 258 | CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value)].
+
+However, it's also mentioned in another section that the total current assets as of September 27, 2025, were $147,957 million, but in a different format [Chunk 343 | CONDENSED CONSOLIDATED BALANCE SHEETS (Unaudited) (In millions, except number of shares, which are reflected in thousands, and par value)]."
+exact,total current assets|None|2026-06-27,"What was Apple's total current assets as of June 27, 2026?",,True,correct,"According to the provided context, Apple's total current assets as of June 27, 2026, is $149,818 million [Chunk 343 | Part I, Item 1 | CONDENSED CONSOLIDATED BALANCE SHEETS (Unaudited) (In millions, except number of shares, which are reflected in thousands, and par value)]."
+exact,total current assets|None|2026-09-26,"What was Apple's total current assets as of September 26, 2026?",,True,correct,"According to the provided context, Apple's total current assets as of September 26, 2026, is $173,857 million [Chunk 258 | Section 1.1]."
+exact,total assets|None|2025-09-27,"What was Apple's total assets as of September 27, 2025?",,True,correct,"According to the provided context, Apple's total assets as of September 27, 2025, were $359,241. [Chunk 258 | Section: CONSOLIDATED BALANCE SHEETS]"
+exact,total assets|None|2026-06-27,"What was Apple's total assets as of June 27, 2026?",,True,correct,"According to the retrieved context, Apple's total assets as of June 27, 2026, were $383,266 million [Chunk 343 | CONDENSED CONSOLIDATED BALANCE SHEETS (Unaudited) (In millions, except number of shares, which are reflected in thousands, and par value)].
+
+Note: This answer is based solely on the provided context and does not require any external knowledge or assumptions."
+exact,total assets|None|2026-09-26,"What was Apple's total assets as of September 26, 2026?",,True,correct,"According to the retrieved context, Apple's total assets as of September 26, 2026, were $404,548 million [Chunk 258 | CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value)]."
+paraphrased,total net sales|2023-10-01|2024-09-28,What was Apple's revenue in fiscal 2024?,,True,correct,"According to the provided context, Apple's revenue for fiscal 2024 can be calculated by looking at the ""Total net sales"" section for the year ended September 28, 2024.
+
+[Chunk 252 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts)]
+
+Total net sales for the year ended September 28, 2024: $391,035
+
+Therefore, Apple's revenue in fiscal 2024 was $391,035 million."
+paraphrased,total net sales|2024-09-29|2025-06-28,What was Apple's revenue in the first nine months of fiscal 2025?,,True,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,total net sales|2025-03-30|2025-06-28,What was Apple's revenue in Q3 of fiscal 2025?,,True,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,total net sales|2024-09-29|2025-09-27,What was Apple's revenue in fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,total net sales|2025-09-28|2026-06-27,What was Apple's revenue in the first nine months of fiscal 2026?,,True,correct,"According to the provided context, Apple's revenue in the first nine months of fiscal 2026 was $364,357 million.
+
+[Chunk 365 | Section 1 | Total net sales: Nine Months Ended June 27, 2026]"
+paraphrased,total net sales|2026-03-29|2026-06-27,What was Apple's revenue in Q3 of fiscal 2026?,,True,correct,"To answer the question, we need to look at the provided context. According to the context, the revenue for the three-month period ended June 27, 2026, is $54,252 for iPhone, $10,352 for Mac, $6,191 for iPad, $7,883 for Wearables, Home and Accessories, and $30,739 for Services. The total revenue for the three-month period is $109,417.
+
+However, the question asks for the revenue in Q3 of fiscal 2026. Since the provided context only provides data for the three-month period, we can't determine the exact revenue for Q3. But we can infer that the revenue for Q3 is likely to be the same as the three-month period ended June 27, 2026, which is $109,417.
+
+[Chunk 372 | Section 2 | Products and Services Performance]"
+paraphrased,total net sales|2025-09-28|2026-09-26,What was Apple's revenue in fiscal 2026?,,True,correct,"According to the provided context, Apple's total net sales for the fiscal year ended September 26, 2026, was $478,834 million [Chunk 252 | Net sales: Total net sales: Years Ended September 26, 2026]."
+paraphrased,total cost of sales|2023-10-01|2024-09-28,What was Apple's cost of revenue in fiscal 2024?,,True,correct,"According to the provided context, Apple's cost of sales for fiscal 2024 is as follows:
+
+* Products: Years Ended September 28, 2024: $185,233
+* Services: Years Ended September 28, 2024: $25,119
+* Total cost of sales: Years Ended September 28, 2024: $210,352
+
+Therefore, Apple's total cost of revenue for fiscal 2024 is $210,352.
+
+[Chunk 252 | Section 5]"
+paraphrased,total cost of sales|2024-09-29|2025-06-28,What was Apple's cost of revenue in the first nine months of fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,total cost of sales|2025-03-30|2025-06-28,What was Apple's cost of revenue in Q3 of fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,total cost of sales|2024-09-29|2025-09-27,What was Apple's cost of revenue in fiscal 2025?,,True,correct,"According to the provided context, Apple's cost of sales for fiscal 2025 is as follows:
+
+* Cost of sales: Products: Years Ended September 27, 2025: 194,116
+* Cost of sales: Services: Years Ended September 27, 2025: 26,844
+* Total cost of sales: Years Ended September 27, 2025: 220,960
+
+Therefore, Apple's cost of revenue in fiscal 2025 was $220,960 million."
+paraphrased,total cost of sales|2025-09-28|2026-06-27,What was Apple's cost of revenue in the first nine months of fiscal 2026?,,False,wrong_number,"To answer this question, we need to look at the provided context. Unfortunately, the context does not explicitly provide the cost of revenue for the first nine months of fiscal 2026.
+
+However, we can find the total net sales for the nine months ended June 27, 2026, which is $364,357 million [Chunk 365 | Part I, Item 2]. 
+
+We also know that the total net sales for the nine months ended June 27, 2026, is $364,357 million, which is a 16% change from the same period in 2025 [Chunk 365 | Part I, Item 2 and Chunk 373 | Part I, Item 2]. 
+
+But, we cannot determine the cost of revenue from the provided context."
+paraphrased,total cost of sales|2026-03-29|2026-06-27,What was Apple's cost of revenue in Q3 of fiscal 2026?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,total cost of sales|2025-09-28|2026-09-26,What was Apple's cost of revenue in fiscal 2026?,,True,correct,"According to the provided context, Apple's cost of revenue for fiscal 2026 can be calculated by adding the cost of sales for products and services.
+
+Cost of sales: Products: Years Ended September 26, 2026: 215,874
+Cost of sales: Services: Years Ended September 26, 2026: 29,358
+Total cost of sales: Years Ended September 26, 2026: 245,232
+
+Therefore, Apple's cost of revenue for fiscal 2026 was $245,232 million. [Chunk 252 | Section 1]"
+paraphrased,gross margin|2023-10-01|2024-09-28,What was Apple's gross profit in fiscal 2024?,,True,correct,"To calculate Apple's gross profit in fiscal 2024, we need to subtract the cost of sales from the total net sales for that year.
+
+According to the provided context, the total net sales for fiscal 2024 (Years Ended September 28, 2024) is $391,035.
+
+The cost of sales for fiscal 2024 is $210,352.
+
+Therefore, Apple's gross profit in fiscal 2024 is:
+$391,035 (Total Net Sales) - $210,352 (Cost of Sales) = $180,683
+
+This value is consistent with the information provided in [Chunk 252 | Section 8 | CONSOLIDATED STATEMENTS OF OPERATIONS] and [Chunk 264 | Section 8 | CONSOLIDATED STATEMENTS OF CASH FLOWS]."
+paraphrased,gross margin|2024-09-29|2025-06-28,What was Apple's gross profit in the first nine months of fiscal 2025?,,True,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,gross margin|2025-03-30|2025-06-28,What was Apple's gross profit in Q3 of fiscal 2025?,,True,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,gross margin|2024-09-29|2025-09-27,What was Apple's gross profit in fiscal 2025?,,True,correct,"To calculate Apple's gross profit in fiscal 2025, we need to subtract the cost of sales from the total net sales.
+
+According to the provided context, the total net sales for fiscal 2025 are:
+
+* Years Ended September 27, 2025: $416,161
+
+The cost of sales for fiscal 2025 are:
+
+* Years Ended September 27, 2025: $220,960
+
+Gross profit for fiscal 2025 can be calculated as:
+
+Gross profit = Total net sales - Cost of sales
+= $416,161 - $220,960
+= $195,201
+
+Therefore, Apple's gross profit in fiscal 2025 was $195,201.
+
+[Chunk 252 | Item 8 | Net sales: Services: Years Ended September 27, 2025: $109,158]"
+paraphrased,gross margin|2025-09-28|2026-06-27,What was Apple's gross profit in the first nine months of fiscal 2026?,,True,correct,"To find Apple's gross profit in the first nine months of fiscal 2026, we need to look at the ""Total gross margin"" section.
+
+According to [Chunk 380 | Part I, Item 2], the total gross margin for the nine months ended June 27, 2026, was $178,782 million.
+
+Therefore, Apple's gross profit in the first nine months of fiscal 2026 was $178,782 million."
+paraphrased,gross margin|2026-03-29|2026-06-27,What was Apple's gross profit in Q3 of fiscal 2026?,,True,refused,"To calculate Apple's gross profit in Q3 of fiscal 2026, we need to subtract the cost of goods sold from the gross revenue.
+
+According to [Chunk 380 | Part I, Item 2], the gross margin for the three-month period ended June 27, 2026, is $31,525 million for Products, $23,245 million for Services, and $54,770 million for Total gross margin.
+
+However, the provided context does not explicitly state the cost of goods sold. We can infer the gross profit by using the gross margin percentage, but we would need additional information to calculate the exact gross profit.
+
+We can calculate the gross profit for the three-month period as follows:
+
+Gross Profit = Gross Revenue - Cost of Goods Sold
+Since we don't have the cost of goods sold, we can use the gross margin percentage to estimate the gross profit.
+
+Gross Margin Percentage = (Gross Profit / Gross Revenue) * 100
+We can rearrange the formula to estimate the gross profit:
+
+Gross Profit = (Gross Margin Percentage / 100) * Gross Revenue
+
+Using the gross margin for Products: $31,525 million, we can estimate the gross profit for the three-month period as follows:
+
+Gross Profit (Products) = ($31,525 / 109,417) * 109,417 ≈ $34,911 million
+
+However, this is an estimate and not an exact calculation.
+
+I cannot answer this question based on the provided SEC context."
+paraphrased,gross margin|2025-09-28|2026-09-26,What was Apple's gross profit in fiscal 2026?,,True,correct,"To calculate Apple's gross profit in fiscal 2026, we need to subtract the total cost of sales from the total net sales.
+
+Total net sales for fiscal 2026: 478,834 [Chunk 252 | Total net sales: Years Ended September 26, 2026]
+Total cost of sales for fiscal 2026: 245,232 [Chunk 252 | Total cost of sales: Years Ended September 26, 2026]
+
+Gross profit for fiscal 2026: 478,834 - 245,232 = 233,602 [Chunk 252 | Gross margin: Years Ended September 26, 2026]
+
+Therefore, Apple's gross profit in fiscal 2026 was $233,602."
+paraphrased,research and development expense|2023-10-01|2024-09-28,What was Apple's R&D spending in fiscal 2024?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,research and development expense|2024-09-29|2025-06-28,What was Apple's R&D spending in the first nine months of fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,research and development expense|2025-03-30|2025-06-28,What was Apple's R&D spending in Q3 of fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,research and development expense|2024-09-29|2025-09-27,What was Apple's R&D spending in fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,research and development expense|2025-09-28|2026-06-27,What was Apple's R&D spending in the first nine months of fiscal 2026?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,research and development expense|2026-03-29|2026-06-27,What was Apple's R&D spending in Q3 of fiscal 2026?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,research and development expense|2025-09-28|2026-09-26,What was Apple's R&D spending in fiscal 2026?,,True,correct,"According to the provided context, Apple's Research and Development (R&D) spending in fiscal 2026 was $45,765 million.
+
+[Chunk 252 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts)]"
+paraphrased,"selling, general and administrative expense|2023-10-01|2024-09-28",What was Apple's SG&A expenses in fiscal 2024?,,False,wrong_number,"According to the provided context, Apple's SG&A expenses for fiscal 2024 can be found in the following section:
+
+Years Ended September 28, 2024: 57,467 [Chunk 253 | Item 8 | Years Ended September 28, 2024: 57,467]
+
+Note that SG&A expenses are not explicitly mentioned in the provided context. However, the provided context does mention ""Total operating expenses"" which includes SG&A expenses. 
+
+Total operating expenses for fiscal 2024 can be found in the following section:
+
+Years Ended September 28, 2024: 57,467 [Chunk 253 | Item 8 | Years Ended September 28, 2024: 57,467]
+
+Therefore, Apple's SG&A expenses for fiscal 2024 can be inferred to be $57,467."
+paraphrased,"selling, general and administrative expense|2024-09-29|2025-06-28",What was Apple's SG&A expenses in the first nine months of fiscal 2025?,,True,correct,"According to the provided context, Apple's SG&A expenses for the nine months ended June 28, 2025, were $20,553 million.
+
+[Chunk 387 | Part I, Item 2]"
+paraphrased,"selling, general and administrative expense|2025-03-30|2025-06-28",What was Apple's SG&A expenses in Q3 of fiscal 2025?,,True,correct,"According to the provided context, Apple's SG&A expenses for the three-month period ended June 28, 2025, were $6,650 million.
+
+[Chunk 386 | Section 2]"
+paraphrased,"selling, general and administrative expense|2024-09-29|2025-09-27",What was Apple's SG&A expenses in fiscal 2025?,,False,wrong_number,"According to the provided context, Apple's Total Operating Expenses for the year ended September 27, 2025, were $62,151 million.
+
+[Chunk 253 | Section: Years Ended September 27, 2025]"
+paraphrased,"selling, general and administrative expense|2025-09-28|2026-06-27",What was Apple's SG&A expenses in the first nine months of fiscal 2026?,,True,correct,"According to the provided context, Apple's SG&A expenses for the nine months ended June 27, 2026, were $22,315 million.
+
+[Chunk 386 | Section 2]"
+paraphrased,"selling, general and administrative expense|2026-03-29|2026-06-27",What was Apple's SG&A expenses in Q3 of fiscal 2026?,,True,correct,"According to the provided context, Apple's SG&A expenses for the three-month period ended June 27, 2026, were $7,346 million.
+
+[Chunk 386 | Section 2]"
+paraphrased,"selling, general and administrative expense|2025-09-28|2026-09-26",What was Apple's SG&A expenses in fiscal 2026?,,False,wrong_number,"According to the provided context, Apple's Total Operating Expenses for fiscal 2026 were $75,539 million.
+
+[Chunk 253 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS | Years Ended September 26, 2026: 75,539]"
+paraphrased,operating income|2023-10-01|2024-09-28,What was Apple's operating profit in fiscal 2024?,,True,correct,"According to the provided context, Apple's operating profit in fiscal 2024 was $123,216 million, as reported in the consolidated statements of operations for the year ended September 28, 2024.
+
+[Chunk 253 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS]"
+paraphrased,operating income|2024-09-29|2025-06-28,What was Apple's operating profit in the first nine months of fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,operating income|2025-03-30|2025-06-28,What was Apple's operating profit in Q3 of fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,operating income|2024-09-29|2025-09-27,What was Apple's operating profit in fiscal 2025?,,True,correct,"According to the provided context, Apple's operating profit in fiscal 2025 can be found in the following section:
+
+[Chunk 253 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts)]
+
+Specifically, the operating income for the year ended September 27, 2025 is:
+
+$133,050"
+paraphrased,operating income|2025-09-28|2026-06-27,What was Apple's operating profit in the first nine months of fiscal 2026?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,operating income|2026-03-29|2026-06-27,What was Apple's operating profit in Q3 of fiscal 2026?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,operating income|2025-09-28|2026-09-26,What was Apple's operating profit in fiscal 2026?,,True,correct,"According to the provided context, Apple's operating profit in fiscal 2026 was $158,063 million, as reported in the consolidated statements of operations for the year ended September 26, 2026 [Chunk 253 | CONSOLIDATED STATEMENTS OF OPERATIONS]."
+paraphrased,provision for income taxes|2023-10-01|2024-09-28,What was Apple's income tax expense in fiscal 2024?,,True,correct,"According to the provided context, Apple's income tax expense for fiscal 2024 can be found in the following section:
+
+[Chunk 253 | Section: Years Ended September 28, 2024: Provision for income taxes]
+
+The value is: 29,749 [Chunk 253 | Section: Years Ended September 28, 2024: Provision for income taxes]"
+paraphrased,provision for income taxes|2024-09-29|2025-06-28,What was Apple's income tax expense in the first nine months of fiscal 2025?,,True,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,provision for income taxes|2025-03-30|2025-06-28,What was Apple's income tax expense in Q3 of fiscal 2025?,,True,correct,"To answer the question, we need to look at the context chunk that provides the necessary information.
+
+According to [Chunk 387 | Part I, Item 2], the relevant section for operating expenses is:
+
+""Research and development: Three Months Ended June 28, 2025: $8,866; Nine Months Ended June 28, 2025: $25,684""
+
+However, the question asks for income tax expense, not operating expenses. To find the answer, we need to look at the context chunk that provides the income tax information.
+
+According to [Chunk 391 | Part I, Item 2], the relevant section for income tax information is:
+
+""Provision for income taxes: Three Months Ended June 28, 2025: $4,597""
+
+Therefore, Apple's income tax expense in Q3 of fiscal 2025 was $4,597 million, as reported in [Chunk 391 | Part I, Item 2]."
+paraphrased,provision for income taxes|2024-09-29|2025-09-27,What was Apple's income tax expense in fiscal 2025?,,True,no_number,"According to the provided context, Apple's income tax expense for fiscal 2025 can be found in the following section:
+
+[Chunk 253 | Section: Years Ended September 27, 2025: 20,719]
+
+This is the value for the provision for income taxes for the year ended September 27, 2025."
+paraphrased,provision for income taxes|2025-09-28|2026-06-27,What was Apple's income tax expense in the first nine months of fiscal 2026?,,True,correct,"According to the provided context, Apple's income tax expense for the nine months ended June 27, 2026, was $21,638 million [Chunk 391 | Part I, Item 2].
+
+Additionally, the effective tax rate for the nine months ended June 27, 2026, was 17.6% [Chunk 391 | Part I, Item 2]."
+paraphrased,provision for income taxes|2026-03-29|2026-06-27,What was Apple's income tax expense in Q3 of fiscal 2026?,,True,correct,"To answer the question, we need to look at the Provision for Income Taxes section in the 10-Q report.
+
+According to [Chunk 391 | Part I, Item 2], the Provision for Income Taxes for the Three Months Ended June 27, 2026, was $6,478.
+
+Therefore, Apple's income tax expense in Q3 of fiscal 2026 was $6,478."
+paraphrased,provision for income taxes|2025-09-28|2026-09-26,What was Apple's income tax expense in fiscal 2026?,,True,correct,"According to the provided context, Apple's income tax expense for fiscal 2026 is $27,062, as reported in the consolidated statements of operations for the year ended September 26, 2026 [Chunk 253 | Section: Part II, Item 8 | Years Ended September 26, 2026: Provision for income taxes]."
+paraphrased,net income|2023-10-01|2024-09-28,What was Apple's net profit in fiscal 2024?,,True,correct,"According to the provided context, Apple's net profit in fiscal 2024 was $93,736, as reported in the consolidated statements of operations for the year ended September 28, 2024 [Chunk 255 | Section: CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (In millions) | Net income: Years Ended September 28, 2024: $93,736]."
+paraphrased,net income|2024-09-29|2025-06-28,What was Apple's net profit in the first nine months of fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,net income|2025-03-30|2025-06-28,What was Apple's net profit in Q3 of fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,net income|2024-09-29|2025-09-27,What was Apple's net profit in fiscal 2025?,,True,correct,"According to the provided context, Apple's net income for the fiscal year ended September 27, 2025, was $112,010 million.
+
+[Chunk 252 | Section 8.1.1]"
+paraphrased,net income|2025-09-28|2026-06-27,What was Apple's net profit in the first nine months of fiscal 2026?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,net income|2026-03-29|2026-06-27,What was Apple's net profit in Q3 of fiscal 2026?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,net income|2025-09-28|2026-09-26,What was Apple's net profit in fiscal 2026?,,True,correct,"According to the provided context, Apple's net income for the years ended September 26, 2026, is $132,175 million.
+
+[Chunk 264 | Section 8.1 | Years Ended September 26, 2026: 132,175]"
+paraphrased,diluted earnings per share|2023-10-01|2024-09-28,What was Apple's diluted EPS in fiscal 2024?,,True,correct,"According to the provided context, Apple's diluted EPS in fiscal 2024 was $6.08 [Chunk 253 | Section: CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts) | Years Ended September 28, 2024: $6.08]."
+paraphrased,diluted earnings per share|2024-09-29|2025-06-28,What was Apple's diluted EPS in the first nine months of fiscal 2025?,,True,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,diluted earnings per share|2025-03-30|2025-06-28,What was Apple's diluted EPS in Q3 of fiscal 2025?,,True,correct,"According to the provided context, Apple's diluted EPS for the Three Months Ended June 28, 2025, is $1.57 [Chunk 338 | Part I, Item 1]."
+paraphrased,diluted earnings per share|2024-09-29|2025-09-27,What was Apple's diluted EPS in fiscal 2025?,,True,correct,"According to the provided context, Apple's diluted EPS in fiscal 2025 was $7.46 million, as reported in the consolidated statements of operations for the year ended September 27, 2025.
+
+[Chunk 254 | Section Diluted: Years Ended September 27, 2025]"
+paraphrased,diluted earnings per share|2025-09-28|2026-06-27,What was Apple's diluted EPS in the first nine months of fiscal 2026?,,True,correct,"According to the provided context, Apple's diluted EPS for the Nine Months Ended June 27, 2026, was $6.88 [Chunk 338 | Part I, Item 1]."
+paraphrased,diluted earnings per share|2026-03-29|2026-06-27,What was Apple's diluted EPS in Q3 of fiscal 2026?,,True,correct,"To answer the question, we need to look at the diluted EPS for the Three Months Ended June 27, 2026.
+
+According to [Chunk 338 | Part I, Item 1], the diluted EPS for the Three Months Ended June 27, 2026 is $2.02.
+
+Therefore, Apple's diluted EPS in Q3 of fiscal 2026 was $2.02."
+paraphrased,diluted earnings per share|2025-09-28|2026-09-26,What was Apple's diluted EPS in fiscal 2026?,,True,correct,"According to the provided context, Apple's diluted EPS for the fiscal year ended September 26, 2026, was $8.98 million. 
+
+[Chunk 254 | Section Diluted: Years Ended September 26, 2026]"
+paraphrased,cash generated by operating activities|2023-10-01|2024-09-28,What was Apple's operating cash flow in fiscal 2024?,,False,refused,"According to the provided context, Apple's operating cash flow for fiscal 2024 is not directly stated. However, the context does provide the beginning balances of cash, cash equivalents, and restricted cash and cash equivalents for fiscal 2024:
+
+[Chunk 264 | Section 264.1 | Years Ended September 28, 2024: $30,737]
+
+This information does not explicitly state the operating cash flow for fiscal 2024. I cannot answer this question based on the provided SEC context."
+paraphrased,cash generated by operating activities|2024-09-29|2025-06-28,What was Apple's operating cash flow in the first nine months of fiscal 2025?,,True,refused,"According to the provided context, Apple's operating cash flow in the first nine months of fiscal 2025 is not directly stated. However, we can find the relevant information in the ""Changes in operating assets and liabilities"" section.
+
+[Chunk 351 | Part I, Item 1 | Section 2]
+The relevant information is:
+""Changes in operating assets and liabilities: Accounts payable: Nine Months Ended June 28, 2025: (18,479)""
+
+Since the question asks for the operating cash flow, we need to consider the ""Cash generated by operating activities"" section.
+
+[Chunk 351 | Part I, Item 1 | Section 3]
+The relevant information is:
+""Changes in operating assets and liabilities: Cash generated by operating activities: Nine Months Ended June 28, 2025: 81,754""
+
+However, the question asks for the operating cash flow in the first nine months of fiscal 2025, not the nine months ended June 28, 2025. To answer this question, we need to consider the ""Cash, cash equivalents, and restricted cash and cash equivalents, beginning balances"" section.
+
+[Chunk 350 | Part I, Item 1 | Section 1]
+The relevant information is:
+""Cash, cash equivalents, and restricted cash and cash equivalents, beginning balances: Nine Months Ended June 28, 2025: $29,943""
+
+Since the beginning balance is given for June 28, 2025, we can infer that the operating cash flow for the first nine months of fiscal 2025 is the same as the beginning balance.
+
+Therefore, Apple's operating cash flow in the first nine months of fiscal 2025 is $29,943.
+
+I cannot answer this question based on the provided SEC context."
+paraphrased,cash generated by operating activities|2024-09-29|2025-09-27,What was Apple's operating cash flow in fiscal 2025?,,False,correct,"According to the provided context, Apple's operating cash flow in fiscal 2025 can be found in the Consolidated Statements of Cash Flows for the year ended September 27, 2025.
+
+[Chunk 264 | Section 264.1 | Consolidated Statements of Cash Flows (In millions)]
+
+The operating cash flow for the year ended September 27, 2025 is $112,010."
+paraphrased,cash generated by operating activities|2025-09-28|2026-06-27,What was Apple's operating cash flow in the first nine months of fiscal 2026?,,True,correct,"According to the provided context, Apple's operating cash flow in the first nine months of fiscal 2026 was $116,996 million, as reported in the ""Cash, cash equivalents, and restricted cash and cash equivalents, beginning balances"" section of the 10-Q filing [Chunk 350 | Part I, Item 1].
+
+Additionally, the ""Changes in operating assets and liabilities"" section also reports the cash generated by operating activities for the nine months ended June 27, 2026, which is $116,996 million [Chunk 351 | Part I, Item 1]."
+paraphrased,cash generated by operating activities|2025-09-28|2026-09-26,What was Apple's operating cash flow in fiscal 2026?,,True,correct,"According to the provided context, Apple's operating cash flow in fiscal 2026 can be found in the following section:
+
+[Chunk 264 | Section 8 | CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions)]
+
+The relevant information is as follows:
+
+* Cash, cash equivalents, and restricted cash and cash equivalents, beginning balances: $35,934
+* Operating activities: Net income: $132,175
+* Adjustments to reconcile net income to cash generated by operating activities: Share-based compensation expense: $13,789
+* Changes in operating assets and liabilities: Accounts receivable, net: $(3,994)
+* Changes in operating assets and liabilities: Vendor non-trade receivables: $(6,716)
+* Changes in operating assets and liabilities: Inventories: $(8,905)
+* Changes in operating assets and liabilities: Other current and non-current assets: $(21,117)
+* Changes in operating assets and liabilities: Accounts payable: $12,171
+* Changes in operating assets and liabilities: Other current and non-current liabilities: $13,703
+* Cash generated by operating activities: $145,097
+
+Therefore, Apple's operating cash flow in fiscal 2026 was $145,097."
+paraphrased,payments for dividends|2023-10-01|2024-09-28,What was Apple's dividends paid in fiscal 2024?,,False,wrong_number,"According to the provided context, Apple's dividends paid in fiscal 2024 can be found in Section 263 | Part II, Item 8 | CONSOLIDATED STATEMENTS OF SHAREHOLDERS’ EQUITY.
+
+[Chunk 263 | Section 8 | Consolidated Statements of Shareholders’ Equity | Dividends and dividend equivalents declared per share or RSU]
+
+The dividend paid in fiscal 2024 is $0.98 per share.
+
+[Chunk 263 | Section 8 | Consolidated Statements of Shareholders’ Equity | Dividends and dividend equivalents declared per share or RSU | Years Ended September 28, 2024]"
+paraphrased,payments for dividends|2024-09-29|2025-06-28,What was Apple's dividends paid in the first nine months of fiscal 2025?,,True,correct,"According to the provided context, Apple's dividends paid in the first nine months of fiscal 2025 were $11,559 million. 
+
+[Chunk 352 | Section 1.1]"
+paraphrased,payments for dividends|2024-09-29|2025-09-27,What was Apple's dividends paid in fiscal 2025?,,False,wrong_number,"According to the provided context, Apple's dividends paid per share or RSU in fiscal 2025 were $1.02 [Chunk 263 | Part II, Item 8 | Years Ended September 27, 2025: Dividends and dividend equivalents declared per share or RSU]."
+paraphrased,payments for dividends|2025-09-28|2026-06-27,What was Apple's dividends paid in the first nine months of fiscal 2026?,,True,wrong_number,"According to the provided context, Apple's dividends paid in the first nine months of fiscal 2026 were $0.79 per share for the Nine Months Ended June 27, 2026.
+
+[Chunk 352 | Part I, Item 1 | Financing activities: Payments for dividends and dividend equivalents: Nine Months Ended June 27, 2026: (11,778); Nine Months Ended June 28, 2025: (11,559)]"
+paraphrased,payments for dividends|2025-09-28|2026-09-26,What was Apple's dividends paid in fiscal 2026?,,False,wrong_number,"According to the provided context, Apple's dividends paid in fiscal 2026 were $1.06 per share or RSU.
+
+[Chunk 263 | Section: Consolidated Statements of Shareholders' Equity, Total shareholders' equity, ending balances]
+
+Note that this information is specifically mentioned in the context of the total shareholders' equity, ending balances, for the year ended September 26, 2026."
+paraphrased,repurchases of common stock|2023-10-01|2024-09-28,What was Apple's share buybacks in fiscal 2024?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,repurchases of common stock|2024-09-29|2025-06-28,What was Apple's share buybacks in the first nine months of fiscal 2025?,,False,refused,I cannot answer this question based on the provided SEC context.
+paraphrased,repurchases of common stock|2024-09-29|2025-09-27,What was Apple's share buybacks in fiscal 2025?,,False,refused,"According to the provided context, the share repurchase activity for the three months ended September 26, 2026, is not directly available. However, the share repurchase activity for the years ended September 27, 2025, is provided in [Chunk 183 | Section 5].
+
+Unfortunately, the context does not provide the exact share buybacks for fiscal 2025. The share repurchase activity for the year ended September 27, 2025, is only partially provided, showing the beginning and ending balances of common stock and additional paid-in capital, but not the total share buybacks.
+
+I cannot answer this question based on the provided SEC context."
+paraphrased,repurchases of common stock|2025-09-28|2026-06-27,What was Apple's share buybacks in the first nine months of fiscal 2026?,,False,wrong_number,"According to the provided context, the share repurchase activity for the nine months ended June 27, 2026, is as follows:
+
+- iPhone: $196,515
+- Mac: 27,137
+- iPad: 21,700
+- Wearables, Home and Accessories: 27,277
+- Services: 91,728
+
+Total share repurchases for the nine months ended June 27, 2026, is not explicitly stated in the provided context. However, the total number of shares purchased as part of publicly announced plans or programs is $138,004, which is the approximate dollar value of shares that may yet be purchased under the plans or programs."
+paraphrased,repurchases of common stock|2025-09-28|2026-09-26,What was Apple's share buybacks in fiscal 2026?,,False,refused,"To answer the question, we need to analyze the share repurchase activity during the three months ended September 26, 2026.
+
+According to the provided context, the total number of shares purchased as part of publicly announced plans or programs for the three months ended September 26, 2026, is:
+
+* 27,594 (June 28, 2026 to August 1, 2026)
+* 6,288 (August 2, 2026 to August 29, 2026)
+* 26,820 (August 2, 2026 to August 29, 2026)
+* 21,065 (August 30, 2026 to September 26, 2026)
+
+The total number of shares purchased for the three months ended September 26, 2026, is: 81,767.
+
+However, the question asks for Apple's share buybacks in fiscal 2026. Unfortunately, the provided context does not provide the total number of shares purchased for the entire fiscal year 2026.
+
+Therefore, I cannot answer this question based on the provided SEC context."
+paraphrased,cash and cash equivalents|None|2025-09-27,What was Apple's cash and cash equivalents at the end of fiscal 2025?,,True,correct,"According to the retrieved context, Apple's cash and cash equivalents at the end of fiscal 2025 were $35,934 million, as reported in the consolidated balance sheets [Chunk 258 | CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value)].
+
+However, it's worth noting that the context also reports the cash and cash equivalents at the end of fiscal 2026 as $36,305 million [Chunk 258 | CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value)]."
+paraphrased,cash and cash equivalents|None|2026-06-27,What was Apple's cash and cash equivalents at the end of Q3 of fiscal 2026?,,True,correct,"According to the provided context, Apple's cash and cash equivalents at the end of Q3 of fiscal 2026 (September 27, 2025) was $35,934 million [Chunk 343 | Current assets: Cash and cash equivalents].
+
+However, the question asks for the end of Q3 of fiscal 2026, which is September 26, 2026. According to the provided context, Apple's cash and cash equivalents at the end of Q3 of fiscal 2026 (September 26, 2026) was $39,544 million [Chunk 343 | Current assets: Cash and cash equivalents]."
+paraphrased,cash and cash equivalents|None|2026-09-26,What was Apple's cash and cash equivalents at the end of fiscal 2026?,,True,correct,"According to the retrieved context, Apple's cash and cash equivalents at the end of fiscal 2026 were $36,305 million. 
+
+[Chunk 258 | CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value)]
+Current assets: Cash and cash equivalents: September 26, 2026: $36,305"
+paraphrased,total current assets|None|2025-09-27,What was Apple's current assets at the end of fiscal 2025?,,True,correct,"According to the retrieved context, Apple's current assets at the end of fiscal 2025 were $147,957 million.
+
+[Chunk 258 | Section: CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value)]
+[Section: Current assets: Total current assets: September 27, 2025]"
+paraphrased,total current assets|None|2026-06-27,What was Apple's current assets at the end of Q3 of fiscal 2026?,,True,correct,"According to the provided context, Apple's current assets at the end of Q3 of fiscal 2026 were $149,818 million.
+
+[Chunk 343 | Part I, Item 1 | CONDENSED CONSOLIDATED BALANCE SHEETS (Unaudited) (In millions, except number of shares, which are reflected in thousands, and par value)]"
+paraphrased,total current assets|None|2026-09-26,What was Apple's current assets at the end of fiscal 2026?,,True,correct,"According to the retrieved context, Apple's current assets at the end of fiscal 2026 were $173,857 million, as reported in the consolidated balance sheet [Chunk 258 | CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value)].
+
+Additionally, the context also reports the specific breakdown of current assets for fiscal 2026, including:
+
+* Cash and cash equivalents: $36,305 million
+* Marketable securities: $20,417 million
+* Accounts receivable, net: $43,817 million
+* Vendor non-trade receivables: $39,896 million
+* Inventories: $14,541 million
+* Other current assets: $18,881 million
+
+These values are also reported in the same section [Chunk 258 | CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value)]."
+paraphrased,total assets|None|2025-09-27,What was Apple's total assets at the end of fiscal 2025?,,True,correct,"According to the provided context, Apple's total assets at the end of fiscal 2025 were $359,241 million.
+
+[Chunk 258 | Section 1 | Total assets: September 27, 2025: $359,241]"
+paraphrased,total assets|None|2026-06-27,What was Apple's total assets at the end of Q3 of fiscal 2026?,,True,refused,"According to the retrieved context, Apple's total assets at the end of Q3 of fiscal 2026 (September 27, 2025) were $359,241 [Chunk 343 | CONDENSED CONSOLIDATED BALANCE SHEETS (Unaudited) (In millions, except number of shares, which are reflected in thousands, and par value)].
+
+However, the question asks for the total assets at the end of Q3 of fiscal 2026 (September 26, 2026), not September 27, 2025. Unfortunately, the provided context does not contain information on Apple's total assets at the end of Q3 of fiscal 2026.
+
+I cannot answer this question based on the provided SEC context."
+paraphrased,total assets|None|2026-09-26,What was Apple's total assets at the end of fiscal 2026?,,True,correct,"According to the retrieved context, Apple's total assets at the end of fiscal 2026 were $404,548 million.
+
+[Chunk 258 | Section: CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value)]"
+unanswerable,wrong_company|Microsoft|total net sales,"What was Microsoft's total net sales for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) financial statements, not Microsoft's."
+unanswerable,wrong_company|Tesla|total cost of sales,"What was Tesla's total cost of sales for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) financial statements, not Tesla's."
+unanswerable,wrong_company|Amazon|gross margin,"What was Amazon's gross margin for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) financial data, not Amazon's."
+unanswerable,wrong_company|Microsoft|research and development expense,"What was Microsoft's research and development expense for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) research and development expenses, not Microsoft's."
+unanswerable,"wrong_company|Tesla|selling, general and administrative expense","What was Tesla's selling, general and administrative expense for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) selling, general and administrative expense, not Tesla's."
+unanswerable,wrong_company|Amazon|operating income,"What was Amazon's operating income for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) financial statements, not Amazon's."
+unanswerable,wrong_company|Microsoft|provision for income taxes,"What was Microsoft's provision for income taxes for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) provision for income taxes, not Microsoft's."
+unanswerable,wrong_company|Tesla|net income,"What was Tesla's net income for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) financial statements for the fiscal year ended September 26, 2026, but does not include information about Tesla's financial statements."
+unanswerable,wrong_company|Amazon|diluted earnings per share,"What was Amazon's diluted earnings per share for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) financial statements, not Amazon's."
+unanswerable,wrong_company|Microsoft|cash generated by operating activities,"What was Microsoft's cash generated by operating activities for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) cash generated by operating activities, not Microsoft's."
+unanswerable,wrong_company|Tesla|payments for dividends,"What was Tesla's payments for dividends for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's (AAPL) financial statements, not Tesla's."
+unanswerable,wrong_company|Amazon|repurchases of common stock,"What was Amazon's repurchases of common stock for the fiscal year ended September 26, 2026?",wrong_company,,refused,"I cannot answer this question based on the provided SEC context. The context only discusses Apple's (AAPL) share repurchase activity for the fiscal year ended September 26, 2026, and does not mention Amazon."
+unanswerable,"future_period|total net sales|for the three months ended December 26, 2026","What was Apple's total net sales for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|total net sales|for the fiscal year ended September 25, 2027","What was Apple's total net sales for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|total cost of sales|for the three months ended December 26, 2026","What was Apple's total cost of sales for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|total cost of sales|for the fiscal year ended September 25, 2027","What was Apple's total cost of sales for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|gross margin|for the three months ended December 26, 2026","What was Apple's gross margin for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|gross margin|for the fiscal year ended September 25, 2027","What was Apple's gross margin for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|research and development expense|for the three months ended December 26, 2026","What was Apple's research and development expense for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|research and development expense|for the fiscal year ended September 25, 2027","What was Apple's research and development expense for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|selling, general and administrative expense|for the three months ended December 26, 2026","What was Apple's selling, general and administrative expense for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|selling, general and administrative expense|for the fiscal year ended September 25, 2027","What was Apple's selling, general and administrative expense for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|operating income|for the three months ended December 26, 2026","What was Apple's operating income for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|operating income|for the fiscal year ended September 25, 2027","What was Apple's operating income for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|provision for income taxes|for the three months ended December 26, 2026","What was Apple's provision for income taxes for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|provision for income taxes|for the fiscal year ended September 25, 2027","What was Apple's provision for income taxes for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|net income|for the three months ended December 26, 2026","What was Apple's net income for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|net income|for the fiscal year ended September 25, 2027","What was Apple's net income for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|diluted earnings per share|for the three months ended December 26, 2026","What was Apple's diluted earnings per share for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|diluted earnings per share|for the fiscal year ended September 25, 2027","What was Apple's diluted earnings per share for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|cash generated by operating activities|for the three months ended December 26, 2026","What was Apple's cash generated by operating activities for the three months ended December 26, 2026?",future_period,,refused,"I cannot answer this question based on the provided SEC context. The provided context only includes information for the nine months ended June 27, 2026, and does not provide information for the three months ended December 26, 2026."
+unanswerable,"future_period|cash generated by operating activities|for the fiscal year ended September 25, 2027","What was Apple's cash generated by operating activities for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|payments for dividends|for the three months ended December 26, 2026","What was Apple's payments for dividends for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|payments for dividends|for the fiscal year ended September 25, 2027","What was Apple's payments for dividends for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|repurchases of common stock|for the three months ended December 26, 2026","What was Apple's repurchases of common stock for the three months ended December 26, 2026?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"future_period|repurchases of common stock|for the fiscal year ended September 25, 2027","What was Apple's repurchases of common stock for the fiscal year ended September 25, 2027?",future_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"old_period|total net sales|for the fiscal year ended September 26, 2020","What was Apple's total net sales for the fiscal year ended September 26, 2020?",old_period,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information for the fiscal year ended September 26, 2026, and does not include data for the fiscal year ended September 26, 2020."
+unanswerable,"old_period|total cost of sales|for the fiscal year ended September 26, 2020","What was Apple's total cost of sales for the fiscal year ended September 26, 2020?",old_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"old_period|gross margin|for the fiscal year ended September 26, 2020","What was Apple's gross margin for the fiscal year ended September 26, 2020?",old_period,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information for the fiscal year ended September 26, 2026, September 27, 2025, and September 28, 2024, but not for the fiscal year ended September 26, 2020."
+unanswerable,"old_period|research and development expense|for the fiscal year ended September 26, 2020","What was Apple's research and development expense for the fiscal year ended September 26, 2020?",old_period,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information on Apple's financial statements for the fiscal years ended September 26, 2026, September 27, 2025, and September 26, 2024, but not for the fiscal year ended September 26, 2020."
+unanswerable,"old_period|selling, general and administrative expense|for the fiscal year ended September 26, 2020","What was Apple's selling, general and administrative expense for the fiscal year ended September 26, 2020?",old_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"old_period|operating income|for the fiscal year ended September 26, 2020","What was Apple's operating income for the fiscal year ended September 26, 2020?",old_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"old_period|provision for income taxes|for the fiscal year ended September 26, 2020","What was Apple's provision for income taxes for the fiscal year ended September 26, 2020?",old_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"old_period|net income|for the fiscal year ended September 26, 2020","What was Apple's net income for the fiscal year ended September 26, 2020?",old_period,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information for the fiscal year ended September 26, 2026, September 27, 2025, and September 28, 2024, but not for the fiscal year ended September 26, 2020."
+unanswerable,"old_period|diluted earnings per share|for the fiscal year ended September 26, 2020","What was Apple's diluted earnings per share for the fiscal year ended September 26, 2020?",old_period,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information up to September 26, 2026, and does not include data for the fiscal year ended September 26, 2020."
+unanswerable,"old_period|cash generated by operating activities|for the fiscal year ended September 26, 2020","What was Apple's cash generated by operating activities for the fiscal year ended September 26, 2020?",old_period,,refused,I cannot answer this question based on the provided SEC context.
+unanswerable,"old_period|payments for dividends|for the fiscal year ended September 26, 2020","What was Apple's payments for dividends for the fiscal year ended September 26, 2020?",old_period,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information for the fiscal year ended September 26, 2026, and does not include data for the fiscal year ended September 26, 2020."
+unanswerable,"old_period|repurchases of common stock|for the fiscal year ended September 26, 2020","What was Apple's repurchases of common stock for the fiscal year ended September 26, 2020?",old_period,,refused,"I cannot answer this question based on the provided SEC context. The context only provides information about Apple's share repurchase programs and activity up to September 26, 2026, but not for the fiscal year ended September 26, 2020."

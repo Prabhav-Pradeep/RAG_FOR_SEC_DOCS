@@ -1,0 +1,6 @@
+questions,set,correct,correct_refusal,correct_when_gold_in_top3,false_refusal,gold_in_top3,no_number,wrong_number
+87,exact,0.805,,0.959,0.149,0.839,0.0,0.046
+87,paraphrased,0.517,,0.8,0.368,0.632,0.011,0.103
+24,unanswerable: future_period,,1.0,,,,,
+12,unanswerable: old_period,,1.0,,,,,
+12,unanswerable: wrong_company,,1.0,,,,,

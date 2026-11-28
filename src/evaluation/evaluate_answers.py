@@ -11,7 +11,7 @@ Answerable outcomes:   correct | wrong_number | refused (false refusal) | no_num
                        blamed on retrieval (answer never shown to the LLM) or on generation.
 Unanswerable outcomes: refused (correct) | answered (a made-up or misattributed figure)
 
-Usage:  python -m src.evaluation.evaluate_answers [--limit N]
+Usage:  python -m src.evaluation.evaluate_answers [--limit N] [--sets exact,paraphrased,unanswerable] [--tag NAME]
 Writes: reports/answer_eval.csv     (summary)
         reports/answer_details.csv  (every question, answer text and outcome)
 """
@@ -46,7 +46,10 @@ def grade_answerable(answer: str, question: dict) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None, help="only the first N questions of each set (quick check)")
+    parser.add_argument("--sets", default="exact,paraphrased,unanswerable", help="comma-separated question sets to run")
+    parser.add_argument("--tag", default="", help="suffix for the report files, e.g. 'baseline'")
     args = parser.parse_args()
+    suffix = f"_{args.tag}" if args.tag else ""
 
     with open(CHUNKS_PATH, encoding="utf-8") as f:
         chunks = json.load(f)
@@ -61,6 +64,8 @@ def main():
         "paraphrased": build_paraphrased_questions(exact),
         "unanswerable": build_unanswerable_questions(),
     }
+
+    question_sets = {name: qs for name, qs in question_sets.items() if name in args.sets.split(",")}
 
     details = []
     for set_name, questions in question_sets.items():
@@ -104,11 +109,11 @@ def main():
 
     os.makedirs(REPORTS_DIR, exist_ok=True)
     fields = sorted({k for s in summary for k in s}, key=lambda k: (k not in ("set", "questions"), k))
-    with open(os.path.join(REPORTS_DIR, "answer_eval.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(REPORTS_DIR, f"answer_eval{suffix}.csv"), "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         writer.writerows(summary)
-    with open(os.path.join(REPORTS_DIR, "answer_details.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(REPORTS_DIR, f"answer_details{suffix}.csv"), "w", newline="", encoding="utf-8") as f:
         fields = ["set", "id", "question", "category", "gold_in_top3", "outcome", "answer"]
         writer = csv.DictWriter(f, fieldnames=fields, restval="")
         writer.writeheader()

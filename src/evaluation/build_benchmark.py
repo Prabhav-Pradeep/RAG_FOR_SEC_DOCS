@@ -7,6 +7,7 @@ Each fact has a concept (e.g. NetIncomeLoss), a value, the period it covers
 generate questions whose correct answer is known exactly, with no hand labelling.
 """
 import json
+import re
 import os
 import time
 from datetime import date
@@ -214,3 +215,40 @@ def build_numeric_questions(company_facts: dict, accessions: set, company: str =
                 "accessions": sorted(info["accessions"]),
             })
     return questions
+
+
+# ---------------------------------------------------------------------------
+# B5. Which chunks contain the answer ("gold chunks")
+# ---------------------------------------------------------------------------
+# Gold chunks are found at EVALUATION time, against the current index. Chunk positions
+# change whenever the pipeline changes, so storing them in the benchmark would silently
+# point at the wrong chunks after any pipeline change.
+
+def answer_forms(value, unit: str) -> list:
+    """
+    How the filing writes this XBRL value. Apple's statements are "in millions",
+    except per-share amounts, which are written as-is.
+
+        (94036000000, "USD")     -> ["94,036"]
+        (1.53, "USD/shares")     -> ["1.53"]
+        (-36000000, "USD")       -> ["36"]       (negatives are shown in parentheses: "(36)")
+    """
+    if unit == "USD/shares":
+        return [f"{value:.2f}"]
+    millions = abs(value) / 1_000_000
+    return [f"{millions:,.0f}"]
+
+
+def find_gold_chunks(question: dict, chunks: list) -> list:
+    """Indexes of chunks from one of the question's filings that contain the answer as a whole number."""
+    patterns = [
+        # (?<![\d,.]) and (?![\d,]|\.\d): the match can't be part of a bigger number,
+        # so "94,036" doesn't match inside "194,036" or "94,036.5"
+        re.compile(r"(?<![\d,.])" + re.escape(form) + r"(?![\d,]|\.\d)")
+        for form in answer_forms(question["value"], question["unit"])
+    ]
+    return [
+        i for i, chunk in enumerate(chunks)
+        if chunk["metadata"]["accession"] in question["accessions"]
+        and any(p.search(chunk["page_content"]) for p in patterns)
+    ]

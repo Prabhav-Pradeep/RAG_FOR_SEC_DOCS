@@ -114,21 +114,30 @@ def table_rows_to_text(header_rows: list, body_rows: list) -> str:
     return "\n".join(lines)
 
 
+# ONE definition of "page header/footer", used both by the block filter and by the
+# table-caption collector (they used to disagree, which let footers leak into captions).
+
+def _boilerplate_key(text: str) -> str:
+    return re.sub(r"\d", "", text).strip()
+
+
+def find_boilerplate_keys(texts: list) -> set:
+    """Digit-stripped forms of short texts that repeat BOILERPLATE_MIN_REPEATS+ times in a filing."""
+    counts = Counter(_boilerplate_key(t) for t in texts if len(t) < BOILERPLATE_MAX_LENGTH)
+    return {k for k, n in counts.items() if n >= BOILERPLATE_MIN_REPEATS}
+
+
+def is_boilerplate(text: str, boilerplate_keys: set) -> bool:
+    return len(text) < BOILERPLATE_MAX_LENGTH and _boilerplate_key(text) in boilerplate_keys
+
+
 def remove_repeated_boilerplate(blocks: list) -> list:
     """Drops short text blocks that repeat across a filing once digits are ignored."""
-    def key(block):
-        return re.sub(r"\d", "", block["content"]).strip()
-
-    counts = Counter(key(b) for b in blocks if b["type"] == "text")
+    keys = find_boilerplate_keys([b["content"] for b in blocks if b["type"] == "text"])
 
     kept = []
     for b in blocks:
-        is_boilerplate = (
-            b["type"] == "text"
-            and len(b["content"]) < BOILERPLATE_MAX_LENGTH
-            and counts[key(b)] >= BOILERPLATE_MIN_REPEATS
-        )
-        if not is_boilerplate:
+        if not (b["type"] == "text" and is_boilerplate(b["content"], keys)):
             kept.append(b)
 
     print(f"Removed {len(blocks) - len(kept)} boilerplate blocks (page headers/footers)")
@@ -141,6 +150,8 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
     """
     print(f"Parsing: {filepath}...")
     elements = partition_html(filename=filepath)
+    # Page headers/footers of THIS filing, known up front so captions can skip them too
+    boilerplate_keys = find_boilerplate_keys([str(e).strip() for e in elements if e.category != "Table"])
     with open(filepath, encoding="utf-8") as f:
         table_matcher = RawTableMatcher(f.read())
 
@@ -170,7 +181,7 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
             last_caption = table_caption
             prev_was_table = True
             recent_texts = []
-        elif category != "Image" and clean_text:
+        elif category != "Image" and clean_text and not is_boilerplate(clean_text, boilerplate_keys):
             recent_texts = (recent_texts + [clean_text[:CAPTION_MAX_CHARS_PER_PART]])[-CAPTION_PARTS:]
             prev_was_table = False
 

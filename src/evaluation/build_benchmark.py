@@ -380,13 +380,26 @@ def fiscal_period_phrase(start, end: str):
     return f"in fiscal {fiscal_year}"
 
 
-def build_paraphrased_questions(numeric_questions: list, company: str = "Apple") -> list:
-    """Same questions, values and source filings as build_numeric_questions(); only the wording changes."""
+def build_paraphrased_questions(numeric_questions: list, company: str = "Apple", mode: str = "both") -> list:
+    """
+    Same questions, values and source filings as build_numeric_questions(); only the wording changes.
+    mode: "both"   -> everyday metric AND everyday period   ("revenue in Q3 of fiscal 2026")
+          "metric" -> everyday metric, filing's period       ("revenue for the three months ended June 27, 2026")
+          "period" -> filing's metric, everyday period       ("total net sales in Q3 of fiscal 2026")
+    The two half-variants are a diagnostic: they show which kind of rewording hurts retrieval.
+    """
     paraphrased = []
     for q in numeric_questions:
-        period = fiscal_period_phrase(q["start"], q["end"])
+        if mode in ("both", "period"):
+            period = fiscal_period_phrase(q["start"], q["end"])
+        else:
+            phrase = period_phrase(q["start"], q["end"])
+            period = None if phrase is None else (f"as of {phrase}" if q["start"] is None else f"for {phrase}")
         if period is None:
             continue
-        metric = PARAPHRASED_METRICS.get(q["metric"], q["metric"])
+        if mode in ("both", "metric"):
+            metric = PARAPHRASED_METRICS.get(q["metric"], q["metric"])
+        else:
+            metric = q["metric"]
         paraphrased.append({**q, "question": f"What was {company}'s {metric} {period}?"})
     return paraphrased

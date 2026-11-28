@@ -10,6 +10,7 @@ at four stages, so the stages are compared on exactly the same inputs:
 
 Usage:  python -m src.evaluation.evaluate_retrieval                 (exact-wording benchmark)
         python -m src.evaluation.evaluate_retrieval --paraphrased   (held-out, everyday wording)
+        python -m src.evaluation.evaluate_retrieval --paraphrased metric|period   (diagnostic halves)
 Writes: reports/retrieval_eval[_paraphrased].csv   (one row per stage)
         reports/retrieval_ranks[_paraphrased].csv  (one row per question: the rank at each stage)
 """
@@ -47,16 +48,17 @@ def stage_rankings(retriever: ProductionRetriever, question: str) -> dict:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--paraphrased", action="store_true", help="use the everyday-wording benchmark")
+    parser.add_argument("--paraphrased", nargs="?", const="both", choices=["both", "metric", "period"],
+                        help="everyday-wording benchmark: both (default), or only the metric / only the period reworded")
     args = parser.parse_args()
-    suffix = "_paraphrased" if args.paraphrased else ""
+    suffix = "" if not args.paraphrased else ("_paraphrased" if args.paraphrased == "both" else f"_paraphrased_{args.paraphrased}")
 
     with open(CHUNKS_PATH, encoding="utf-8") as f:
         chunks = json.load(f)
 
     questions = build_numeric_questions(load_company_facts(get_CIK_ticker("AAPL")), indexed_accessions())
     if args.paraphrased:
-        questions = build_paraphrased_questions(questions)
+        questions = build_paraphrased_questions(questions, mode=args.paraphrased)
     retriever = ProductionRetriever()
 
     ranks = {stage: [] for stage in STAGES}

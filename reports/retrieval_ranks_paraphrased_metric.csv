@@ -1,0 +1,88 @@
+id,question,gold_chunks,BM25 only,dense only,hybrid (RRF),hybrid + reranker
+total net sales|2023-10-01|2024-09-28,"What was Apple's revenue for the fiscal year ended September 28, 2024?",3,11,3,5,3
+total net sales|2024-09-29|2025-06-28,"What was Apple's revenue for the nine months ended June 28, 2025?",3,7,5,2,2
+total net sales|2025-03-30|2025-06-28,"What was Apple's revenue for the three months ended June 28, 2025?",3,7,3,3,2
+total net sales|2024-09-29|2025-09-27,"What was Apple's revenue for the fiscal year ended September 27, 2025?",3,20,3,6,4
+total net sales|2025-09-28|2026-06-27,"What was Apple's revenue for the nine months ended June 27, 2026?",3,6,2,3,2
+total net sales|2026-03-29|2026-06-27,"What was Apple's revenue for the three months ended June 27, 2026?",3,6,3,5,2
+total net sales|2025-09-28|2026-09-26,"What was Apple's revenue for the fiscal year ended September 26, 2026?",3,,3,6,3
+total cost of sales|2023-10-01|2024-09-28,"What was Apple's cost of revenue for the fiscal year ended September 28, 2024?",1,2,4,2,2
+total cost of sales|2024-09-29|2025-06-28,"What was Apple's cost of revenue for the nine months ended June 28, 2025?",1,1,17,3,8
+total cost of sales|2025-03-30|2025-06-28,"What was Apple's cost of revenue for the three months ended June 28, 2025?",1,1,17,4,8
+total cost of sales|2024-09-29|2025-09-27,"What was Apple's cost of revenue for the fiscal year ended September 27, 2025?",1,5,6,4,3
+total cost of sales|2025-09-28|2026-06-27,"What was Apple's cost of revenue for the nine months ended June 27, 2026?",1,1,13,3,8
+total cost of sales|2026-03-29|2026-06-27,"What was Apple's cost of revenue for the three months ended June 27, 2026?",1,1,12,3,7
+total cost of sales|2025-09-28|2026-09-26,"What was Apple's cost of revenue for the fiscal year ended September 26, 2026?",1,6,4,3,3
+gross margin|2023-10-01|2024-09-28,"What was Apple's gross profit for the fiscal year ended September 28, 2024?",2,5,6,3,2
+gross margin|2024-09-29|2025-06-28,"What was Apple's gross profit for the nine months ended June 28, 2025?",2,1,7,2,1
+gross margin|2025-03-30|2025-06-28,"What was Apple's gross profit for the three months ended June 28, 2025?",2,1,2,2,1
+gross margin|2024-09-29|2025-09-27,"What was Apple's gross profit for the fiscal year ended September 27, 2025?",2,13,9,5,2
+gross margin|2025-09-28|2026-06-27,"What was Apple's gross profit for the nine months ended June 27, 2026?",2,1,2,2,1
+gross margin|2026-03-29|2026-06-27,"What was Apple's gross profit for the three months ended June 27, 2026?",2,1,2,2,1
+gross margin|2025-09-28|2026-09-26,"What was Apple's gross profit for the fiscal year ended September 26, 2026?",2,17,5,4,3
+research and development expense|2023-10-01|2024-09-28,"What was Apple's R&D spending for the fiscal year ended September 28, 2024?",2,12,8,5,9
+research and development expense|2024-09-29|2025-06-28,"What was Apple's R&D spending for the nine months ended June 28, 2025?",2,3,3,2,5
+research and development expense|2025-03-30|2025-06-28,"What was Apple's R&D spending for the three months ended June 28, 2025?",2,3,3,2,4
+research and development expense|2024-09-29|2025-09-27,"What was Apple's R&D spending for the fiscal year ended September 27, 2025?",2,,13,,
+research and development expense|2025-09-28|2026-06-27,"What was Apple's R&D spending for the nine months ended June 27, 2026?",2,3,2,2,5
+research and development expense|2026-03-29|2026-06-27,"What was Apple's R&D spending for the three months ended June 27, 2026?",2,3,2,2,4
+research and development expense|2025-09-28|2026-09-26,"What was Apple's R&D spending for the fiscal year ended September 26, 2026?",2,,4,7,3
+"selling, general and administrative expense|2023-10-01|2024-09-28","What was Apple's SG&A expenses for the fiscal year ended September 28, 2024?",2,5,4,4,4
+"selling, general and administrative expense|2024-09-29|2025-06-28","What was Apple's SG&A expenses for the nine months ended June 28, 2025?",2,1,2,1,2
+"selling, general and administrative expense|2025-03-30|2025-06-28","What was Apple's SG&A expenses for the three months ended June 28, 2025?",2,1,2,1,1
+"selling, general and administrative expense|2024-09-29|2025-09-27","What was Apple's SG&A expenses for the fiscal year ended September 27, 2025?",2,9,7,5,5
+"selling, general and administrative expense|2025-09-28|2026-06-27","What was Apple's SG&A expenses for the nine months ended June 27, 2026?",2,1,1,1,1
+"selling, general and administrative expense|2026-03-29|2026-06-27","What was Apple's SG&A expenses for the three months ended June 27, 2026?",2,1,1,1,1
+"selling, general and administrative expense|2025-09-28|2026-09-26","What was Apple's SG&A expenses for the fiscal year ended September 26, 2026?",2,11,4,5,4
+operating income|2023-10-01|2024-09-28,"What was Apple's operating profit for the fiscal year ended September 28, 2024?",1,6,3,2,2
+operating income|2024-09-29|2025-06-28,"What was Apple's operating profit for the nine months ended June 28, 2025?",1,2,18,5,8
+operating income|2025-03-30|2025-06-28,"What was Apple's operating profit for the three months ended June 28, 2025?",1,2,14,5,7
+operating income|2024-09-29|2025-09-27,"What was Apple's operating profit for the fiscal year ended September 27, 2025?",1,10,5,4,2
+operating income|2025-09-28|2026-06-27,"What was Apple's operating profit for the nine months ended June 27, 2026?",1,2,12,5,8
+operating income|2026-03-29|2026-06-27,"What was Apple's operating profit for the three months ended June 27, 2026?",1,2,9,5,6
+operating income|2025-09-28|2026-09-26,"What was Apple's operating profit for the fiscal year ended September 26, 2026?",1,12,3,3,2
+provision for income taxes|2023-10-01|2024-09-28,"What was Apple's income tax expense for the fiscal year ended September 28, 2024?",2,2,4,1,2
+provision for income taxes|2024-09-29|2025-06-28,"What was Apple's income tax expense for the nine months ended June 28, 2025?",2,1,4,1,1
+provision for income taxes|2025-03-30|2025-06-28,"What was Apple's income tax expense for the three months ended June 28, 2025?",2,1,5,1,1
+provision for income taxes|2024-09-29|2025-09-27,"What was Apple's income tax expense for the fiscal year ended September 27, 2025?",2,5,5,4,2
+provision for income taxes|2025-09-28|2026-06-27,"What was Apple's income tax expense for the nine months ended June 27, 2026?",2,1,4,1,1
+provision for income taxes|2026-03-29|2026-06-27,"What was Apple's income tax expense for the three months ended June 27, 2026?",2,1,3,1,1
+provision for income taxes|2025-09-28|2026-09-26,"What was Apple's income tax expense for the fiscal year ended September 26, 2026?",2,6,3,3,2
+net income|2023-10-01|2024-09-28,"What was Apple's net profit for the fiscal year ended September 28, 2024?",4,4,6,4,2
+net income|2024-09-29|2025-06-28,"What was Apple's net profit for the nine months ended June 28, 2025?",4,7,,13,9
+net income|2025-03-30|2025-06-28,"What was Apple's net profit for the three months ended June 28, 2025?",3,7,,12,6
+net income|2024-09-29|2025-09-27,"What was Apple's net profit for the fiscal year ended September 27, 2025?",4,8,8,5,3
+net income|2025-09-28|2026-06-27,"What was Apple's net profit for the nine months ended June 27, 2026?",4,6,15,8,8
+net income|2026-03-29|2026-06-27,"What was Apple's net profit for the three months ended June 27, 2026?",3,6,14,7,5
+net income|2025-09-28|2026-09-26,"What was Apple's net profit for the fiscal year ended September 26, 2026?",4,10,5,4,2
+diluted earnings per share|2023-10-01|2024-09-28,"What was Apple's diluted EPS for the fiscal year ended September 28, 2024?",1,4,7,3,3
+diluted earnings per share|2024-09-29|2025-06-28,"What was Apple's diluted EPS for the nine months ended June 28, 2025?",1,1,,9,3
+diluted earnings per share|2025-03-30|2025-06-28,"What was Apple's diluted EPS for the three months ended June 28, 2025?",1,1,19,8,3
+diluted earnings per share|2024-09-29|2025-09-27,"What was Apple's diluted EPS for the fiscal year ended September 27, 2025?",1,8,6,5,3
+diluted earnings per share|2025-09-28|2026-06-27,"What was Apple's diluted EPS for the nine months ended June 27, 2026?",1,1,19,8,3
+diluted earnings per share|2026-03-29|2026-06-27,"What was Apple's diluted EPS for the three months ended June 27, 2026?",1,1,12,5,3
+diluted earnings per share|2025-09-28|2026-09-26,"What was Apple's diluted EPS for the fiscal year ended September 26, 2026?",1,11,3,5,3
+cash generated by operating activities|2023-10-01|2024-09-28,"What was Apple's operating cash flow for the fiscal year ended September 28, 2024?",1,2,3,2,4
+cash generated by operating activities|2024-09-29|2025-06-28,"What was Apple's operating cash flow for the nine months ended June 28, 2025?",1,3,6,3,3
+cash generated by operating activities|2024-09-29|2025-09-27,"What was Apple's operating cash flow for the fiscal year ended September 27, 2025?",1,5,5,4,4
+cash generated by operating activities|2025-09-28|2026-06-27,"What was Apple's operating cash flow for the nine months ended June 27, 2026?",1,3,7,4,3
+cash generated by operating activities|2025-09-28|2026-09-26,"What was Apple's operating cash flow for the fiscal year ended September 26, 2026?",1,5,3,4,3
+payments for dividends|2023-10-01|2024-09-28,"What was Apple's dividends paid for the fiscal year ended September 28, 2024?",1,5,6,4,6
+payments for dividends|2024-09-29|2025-06-28,"What was Apple's dividends paid for the nine months ended June 28, 2025?",1,3,4,1,3
+payments for dividends|2024-09-29|2025-09-27,"What was Apple's dividends paid for the fiscal year ended September 27, 2025?",1,10,8,6,6
+payments for dividends|2025-09-28|2026-06-27,"What was Apple's dividends paid for the nine months ended June 27, 2026?",1,2,9,4,3
+payments for dividends|2025-09-28|2026-09-26,"What was Apple's dividends paid for the fiscal year ended September 26, 2026?",1,13,9,6,7
+repurchases of common stock|2023-10-01|2024-09-28,"What was Apple's share buybacks for the fiscal year ended September 28, 2024?",1,8,10,6,10
+repurchases of common stock|2024-09-29|2025-06-28,"What was Apple's share buybacks for the nine months ended June 28, 2025?",1,17,,,
+repurchases of common stock|2024-09-29|2025-09-27,"What was Apple's share buybacks for the fiscal year ended September 27, 2025?",1,16,17,9,8
+repurchases of common stock|2025-09-28|2026-06-27,"What was Apple's share buybacks for the nine months ended June 27, 2026?",1,19,,,
+repurchases of common stock|2025-09-28|2026-09-26,"What was Apple's share buybacks for the fiscal year ended September 26, 2026?",1,,11,,
+cash and cash equivalents|None|2025-09-27,"What was Apple's cash and cash equivalents as of September 27, 2025?",5,1,2,1,3
+cash and cash equivalents|None|2026-06-27,"What was Apple's cash and cash equivalents as of June 27, 2026?",2,1,6,2,3
+cash and cash equivalents|None|2026-09-26,"What was Apple's cash and cash equivalents as of September 26, 2026?",2,1,3,2,3
+total current assets|None|2025-09-27,"What was Apple's current assets as of September 27, 2025?",2,1,3,1,3
+total current assets|None|2026-06-27,"What was Apple's current assets as of June 27, 2026?",1,1,3,1,1
+total current assets|None|2026-09-26,"What was Apple's current assets as of September 26, 2026?",1,1,3,1,3
+total assets|None|2025-09-27,"What was Apple's total assets as of September 27, 2025?",4,1,4,2,2
+total assets|None|2026-06-27,"What was Apple's total assets as of June 27, 2026?",2,1,7,1,3
+total assets|None|2026-09-26,"What was Apple's total assets as of September 26, 2026?",2,1,4,2,3

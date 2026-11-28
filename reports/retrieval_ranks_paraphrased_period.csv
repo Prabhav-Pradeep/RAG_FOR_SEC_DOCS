@@ -1,0 +1,88 @@
+id,question,gold_chunks,BM25 only,dense only,hybrid (RRF),hybrid + reranker
+total net sales|2023-10-01|2024-09-28,What was Apple's total net sales in fiscal 2024?,3,3,1,1,1
+total net sales|2024-09-29|2025-06-28,What was Apple's total net sales in the first nine months of fiscal 2025?,3,11,15,7,8
+total net sales|2025-03-30|2025-06-28,What was Apple's total net sales in Q3 of fiscal 2025?,3,6,18,6,2
+total net sales|2024-09-29|2025-09-27,What was Apple's total net sales in fiscal 2025?,3,14,1,4,1
+total net sales|2025-09-28|2026-06-27,What was Apple's total net sales in the first nine months of fiscal 2026?,3,13,12,7,8
+total net sales|2026-03-29|2026-06-27,What was Apple's total net sales in Q3 of fiscal 2026?,3,10,14,,
+total net sales|2025-09-28|2026-09-26,What was Apple's total net sales in fiscal 2026?,3,17,1,3,1
+total cost of sales|2023-10-01|2024-09-28,What was Apple's total cost of sales in fiscal 2024?,1,1,13,3,5
+total cost of sales|2024-09-29|2025-06-28,What was Apple's total cost of sales in the first nine months of fiscal 2025?,1,4,18,6,9
+total cost of sales|2025-03-30|2025-06-28,What was Apple's total cost of sales in Q3 of fiscal 2025?,1,2,,4,3
+total cost of sales|2024-09-29|2025-09-27,What was Apple's total cost of sales in fiscal 2025?,1,5,,11,9
+total cost of sales|2025-09-28|2026-06-27,What was Apple's total cost of sales in the first nine months of fiscal 2026?,1,4,16,6,9
+total cost of sales|2026-03-29|2026-06-27,What was Apple's total cost of sales in Q3 of fiscal 2026?,1,3,,6,4
+total cost of sales|2025-09-28|2026-09-26,What was Apple's total cost of sales in fiscal 2026?,1,5,12,2,8
+gross margin|2023-10-01|2024-09-28,What was Apple's gross margin in fiscal 2024?,2,1,2,2,1
+gross margin|2024-09-29|2025-06-28,What was Apple's gross margin in the first nine months of fiscal 2025?,2,4,3,1,4
+gross margin|2025-03-30|2025-06-28,What was Apple's gross margin in Q3 of fiscal 2025?,2,7,2,1,2
+gross margin|2024-09-29|2025-09-27,What was Apple's gross margin in fiscal 2025?,2,2,3,1,1
+gross margin|2025-09-28|2026-06-27,What was Apple's gross margin in the first nine months of fiscal 2026?,2,5,4,1,5
+gross margin|2026-03-29|2026-06-27,What was Apple's gross margin in Q3 of fiscal 2026?,2,7,3,2,1
+gross margin|2025-09-28|2026-09-26,What was Apple's gross margin in fiscal 2026?,2,2,1,1,1
+research and development expense|2023-10-01|2024-09-28,What was Apple's research and development expense in fiscal 2024?,2,3,2,1,2
+research and development expense|2024-09-29|2025-06-28,What was Apple's research and development expense in the first nine months of fiscal 2025?,2,9,4,4,2
+research and development expense|2025-03-30|2025-06-28,What was Apple's research and development expense in Q3 of fiscal 2025?,2,12,3,5,3
+research and development expense|2024-09-29|2025-09-27,What was Apple's research and development expense in fiscal 2025?,2,7,3,2,2
+research and development expense|2025-09-28|2026-06-27,What was Apple's research and development expense in the first nine months of fiscal 2026?,2,9,2,3,2
+research and development expense|2026-03-29|2026-06-27,What was Apple's research and development expense in Q3 of fiscal 2026?,2,19,2,4,3
+research and development expense|2025-09-28|2026-09-26,What was Apple's research and development expense in fiscal 2026?,2,7,1,2,2
+"selling, general and administrative expense|2023-10-01|2024-09-28","What was Apple's selling, general and administrative expense in fiscal 2024?",2,3,2,1,3
+"selling, general and administrative expense|2024-09-29|2025-06-28","What was Apple's selling, general and administrative expense in the first nine months of fiscal 2025?",2,4,6,4,8
+"selling, general and administrative expense|2025-03-30|2025-06-28","What was Apple's selling, general and administrative expense in Q3 of fiscal 2025?",2,5,3,4,4
+"selling, general and administrative expense|2024-09-29|2025-09-27","What was Apple's selling, general and administrative expense in fiscal 2025?",2,4,2,1,3
+"selling, general and administrative expense|2025-09-28|2026-06-27","What was Apple's selling, general and administrative expense in the first nine months of fiscal 2026?",2,5,3,2,8
+"selling, general and administrative expense|2026-03-29|2026-06-27","What was Apple's selling, general and administrative expense in Q3 of fiscal 2026?",2,6,3,3,4
+"selling, general and administrative expense|2025-09-28|2026-09-26","What was Apple's selling, general and administrative expense in fiscal 2026?",2,4,1,1,3
+operating income|2023-10-01|2024-09-28,What was Apple's operating income in fiscal 2024?,1,3,8,1,4
+operating income|2024-09-29|2025-06-28,What was Apple's operating income in the first nine months of fiscal 2025?,1,8,19,3,10
+operating income|2025-03-30|2025-06-28,What was Apple's operating income in Q3 of fiscal 2025?,1,12,13,3,2
+operating income|2024-09-29|2025-09-27,What was Apple's operating income in fiscal 2025?,1,9,11,2,4
+operating income|2025-09-28|2026-06-27,What was Apple's operating income in the first nine months of fiscal 2026?,1,9,13,1,10
+operating income|2026-03-29|2026-06-27,What was Apple's operating income in Q3 of fiscal 2026?,1,17,10,3,2
+operating income|2025-09-28|2026-09-26,What was Apple's operating income in fiscal 2026?,1,10,8,2,4
+provision for income taxes|2023-10-01|2024-09-28,What was Apple's provision for income taxes in fiscal 2024?,2,1,1,1,1
+provision for income taxes|2024-09-29|2025-06-28,What was Apple's provision for income taxes in the first nine months of fiscal 2025?,2,1,4,1,3
+provision for income taxes|2025-03-30|2025-06-28,What was Apple's provision for income taxes in Q3 of fiscal 2025?,2,2,3,3,2
+provision for income taxes|2024-09-29|2025-09-27,What was Apple's provision for income taxes in fiscal 2025?,2,1,1,1,1
+provision for income taxes|2025-09-28|2026-06-27,What was Apple's provision for income taxes in the first nine months of fiscal 2026?,2,2,2,1,4
+provision for income taxes|2026-03-29|2026-06-27,What was Apple's provision for income taxes in Q3 of fiscal 2026?,2,2,2,2,2
+provision for income taxes|2025-09-28|2026-09-26,What was Apple's provision for income taxes in fiscal 2026?,2,1,1,1,1
+net income|2023-10-01|2024-09-28,What was Apple's net income in fiscal 2024?,4,2,,7,4
+net income|2024-09-29|2025-06-28,What was Apple's net income in the first nine months of fiscal 2025?,4,8,7,6,8
+net income|2025-03-30|2025-06-28,What was Apple's net income in Q3 of fiscal 2025?,3,3,11,6,2
+net income|2024-09-29|2025-09-27,What was Apple's net income in fiscal 2025?,4,2,,5,6
+net income|2025-09-28|2026-06-27,What was Apple's net income in the first nine months of fiscal 2026?,4,10,7,5,7
+net income|2026-03-29|2026-06-27,What was Apple's net income in Q3 of fiscal 2026?,3,6,7,12,2
+net income|2025-09-28|2026-09-26,What was Apple's net income in fiscal 2026?,4,5,,10,5
+diluted earnings per share|2023-10-01|2024-09-28,What was Apple's diluted earnings per share in fiscal 2024?,1,2,8,3,3
+diluted earnings per share|2024-09-29|2025-06-28,What was Apple's diluted earnings per share in the first nine months of fiscal 2025?,1,3,6,3,2
+diluted earnings per share|2025-03-30|2025-06-28,What was Apple's diluted earnings per share in Q3 of fiscal 2025?,1,3,5,3,2
+diluted earnings per share|2024-09-29|2025-09-27,What was Apple's diluted earnings per share in fiscal 2025?,1,4,9,4,4
+diluted earnings per share|2025-09-28|2026-06-27,What was Apple's diluted earnings per share in the first nine months of fiscal 2026?,1,4,8,3,2
+diluted earnings per share|2026-03-29|2026-06-27,What was Apple's diluted earnings per share in Q3 of fiscal 2026?,1,3,5,3,2
+diluted earnings per share|2025-09-28|2026-09-26,What was Apple's diluted earnings per share in fiscal 2026?,1,4,8,4,4
+cash generated by operating activities|2023-10-01|2024-09-28,What was Apple's cash generated by operating activities in fiscal 2024?,1,3,13,3,5
+cash generated by operating activities|2024-09-29|2025-06-28,What was Apple's cash generated by operating activities in the first nine months of fiscal 2025?,1,2,10,3,2
+cash generated by operating activities|2024-09-29|2025-09-27,What was Apple's cash generated by operating activities in fiscal 2025?,1,4,19,5,5
+cash generated by operating activities|2025-09-28|2026-06-27,What was Apple's cash generated by operating activities in the first nine months of fiscal 2026?,1,2,13,3,2
+cash generated by operating activities|2025-09-28|2026-09-26,What was Apple's cash generated by operating activities in fiscal 2026?,1,4,13,3,5
+payments for dividends|2023-10-01|2024-09-28,What was Apple's payments for dividends in fiscal 2024?,1,2,8,2,6
+payments for dividends|2024-09-29|2025-06-28,What was Apple's payments for dividends in the first nine months of fiscal 2025?,1,7,4,2,1
+payments for dividends|2024-09-29|2025-09-27,What was Apple's payments for dividends in fiscal 2025?,1,2,,5,7
+payments for dividends|2025-09-28|2026-06-27,What was Apple's payments for dividends in the first nine months of fiscal 2026?,1,8,4,1,1
+payments for dividends|2025-09-28|2026-09-26,What was Apple's payments for dividends in fiscal 2026?,1,3,14,1,7
+repurchases of common stock|2023-10-01|2024-09-28,What was Apple's repurchases of common stock in fiscal 2024?,1,8,,,
+repurchases of common stock|2024-09-29|2025-06-28,What was Apple's repurchases of common stock in the first nine months of fiscal 2025?,1,8,15,3,5
+repurchases of common stock|2024-09-29|2025-09-27,What was Apple's repurchases of common stock in fiscal 2025?,1,14,,,
+repurchases of common stock|2025-09-28|2026-06-27,What was Apple's repurchases of common stock in the first nine months of fiscal 2026?,1,10,16,3,6
+repurchases of common stock|2025-09-28|2026-09-26,What was Apple's repurchases of common stock in fiscal 2026?,1,,,,
+cash and cash equivalents|None|2025-09-27,What was Apple's cash and cash equivalents at the end of fiscal 2025?,5,4,2,2,3
+cash and cash equivalents|None|2026-06-27,What was Apple's cash and cash equivalents at the end of Q3 of fiscal 2026?,2,4,5,3,4
+cash and cash equivalents|None|2026-09-26,What was Apple's cash and cash equivalents at the end of fiscal 2026?,2,5,6,4,6
+total current assets|None|2025-09-27,What was Apple's total current assets at the end of fiscal 2025?,2,1,5,1,2
+total current assets|None|2026-06-27,What was Apple's total current assets at the end of Q3 of fiscal 2026?,1,1,3,1,1
+total current assets|None|2026-09-26,What was Apple's total current assets at the end of fiscal 2026?,1,1,6,1,1
+total assets|None|2025-09-27,What was Apple's total assets at the end of fiscal 2025?,4,8,5,3,3
+total assets|None|2026-06-27,What was Apple's total assets at the end of Q3 of fiscal 2026?,2,,6,10,2
+total assets|None|2026-09-26,What was Apple's total assets at the end of fiscal 2026?,2,18,7,4,3

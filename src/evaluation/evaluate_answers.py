@@ -21,7 +21,7 @@ import json
 import os
 from collections import Counter
 
-from src.evaluation.answer_checks import amount_matches, extract_amounts, is_refusal
+from src.evaluation.answer_checks import amount_matches, extract_amounts, final_amount_matches, is_refusal
 from src.evaluation.build_benchmark import (
     build_numeric_questions, build_paraphrased_questions, build_unanswerable_questions,
     find_gold_chunks, indexed_accessions, load_company_facts,
@@ -36,11 +36,44 @@ REPORTS_DIR = "reports"
 
 
 def grade_answerable(answer: str, question: dict) -> str:
+    """STRICT: the answer's conclusion (its last amount) must be the XBRL value."""
+    if final_amount_matches(answer, question["value"], question["unit"]):
+        return "correct"
     if is_refusal(answer):
         return "refused"
-    if amount_matches(answer, question["value"], question["unit"]):
-        return "correct"
     return "wrong_number" if extract_amounts(answer) else "no_number"
+
+
+def summarize(details: list, questions_by_id: dict) -> list:
+    """Summary rows per set. 'correct' is strict; 'correct_lenient' accepts the value anywhere in the answer."""
+    summary = []
+    for set_name in ("exact", "paraphrased"):
+        rows = [r for r in details if r["set"] == set_name]
+        if not rows:
+            continue
+        for r in rows:
+            q = questions_by_id[r["id"]]
+            r["outcome"] = grade_answerable(r["answer"], q)
+            r["lenient_correct"] = amount_matches(r["answer"], q["value"], q["unit"])
+        outcomes = Counter(r["outcome"] for r in rows)
+        with_gold = [r for r in rows if str(r["gold_in_top3"]) == "True"]
+        summary.append({
+            "set": set_name, "questions": len(rows),
+            "correct": round(outcomes["correct"] / len(rows), 3),
+            "correct_lenient": round(sum(r["lenient_correct"] for r in rows) / len(rows), 3),
+            "wrong_number": round(outcomes["wrong_number"] / len(rows), 3),
+            "false_refusal": round(outcomes["refused"] / len(rows), 3),
+            "no_number": round(outcomes["no_number"] / len(rows), 3),
+            "gold_in_top3": round(len(with_gold) / len(rows), 3),
+            "correct_when_gold_in_top3": round(
+                sum(r["outcome"] == "correct" for r in with_gold) / len(with_gold), 3) if with_gold else 0.0,
+        })
+    rows = [r for r in details if r["set"] == "unanswerable"]
+    for category in sorted({r["category"] for r in rows}):
+        group = [r for r in rows if r["category"] == category]
+        summary.append({"set": f"unanswerable: {category}", "questions": len(group),
+                        "correct_refusal": round(sum(r["outcome"] == "refused" for r in group) / len(group), 3)})
+    return summary
 
 
 def main():
@@ -84,28 +117,8 @@ def main():
             print(f"\r{set_name}: {n}/{len(questions[:args.limit])}", end="", flush=True)
         print()
 
-    summary = []
-    for set_name in ("exact", "paraphrased"):
-        rows = [r for r in details if r["set"] == set_name]
-        if not rows:
-            continue
-        outcomes = Counter(r["outcome"] for r in rows)
-        with_gold = [r for r in rows if r["gold_in_top3"]]
-        summary.append({
-            "set": set_name, "questions": len(rows),
-            "correct": round(outcomes["correct"] / len(rows), 3),
-            "wrong_number": round(outcomes["wrong_number"] / len(rows), 3),
-            "false_refusal": round(outcomes["refused"] / len(rows), 3),
-            "no_number": round(outcomes["no_number"] / len(rows), 3),
-            "gold_in_top3": round(len(with_gold) / len(rows), 3),
-            "correct_when_gold_in_top3": round(
-                sum(r["outcome"] == "correct" for r in with_gold) / len(with_gold), 3) if with_gold else 0.0,
-        })
-    rows = [r for r in details if r["set"] == "unanswerable"]
-    for category in sorted({r["category"] for r in rows}):
-        group = [r for r in rows if r["category"] == category]
-        summary.append({"set": f"unanswerable: {category}", "questions": len(group),
-                        "correct_refusal": round(sum(r["outcome"] == "refused" for r in group) / len(group), 3)})
+    questions_by_id = {q["id"]: q for qs in question_sets.values() for q in qs}
+    summary = summarize(details, questions_by_id)
 
     os.makedirs(REPORTS_DIR, exist_ok=True)
     fields = sorted({k for s in summary for k in s}, key=lambda k: (k not in ("set", "questions"), k))
@@ -114,7 +127,7 @@ def main():
         writer.writeheader()
         writer.writerows(summary)
     with open(os.path.join(REPORTS_DIR, f"answer_details{suffix}.csv"), "w", newline="", encoding="utf-8") as f:
-        fields = ["set", "id", "question", "category", "gold_in_top3", "outcome", "answer"]
+        fields = ["set", "id", "question", "category", "gold_in_top3", "outcome", "lenient_correct", "answer"]
         writer = csv.DictWriter(f, fieldnames=fields, restval="")
         writer.writeheader()
         writer.writerows(details)

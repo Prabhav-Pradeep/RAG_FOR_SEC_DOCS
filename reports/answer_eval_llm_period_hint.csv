@@ -1,0 +1,2 @@
+questions,set,correct,correct_lenient,correct_when_gold_in_top3,false_refusal,gold_in_top3,no_number,wrong_number
+87,paraphrased,0.54,0.563,0.836,0.345,0.632,0.0,0.115

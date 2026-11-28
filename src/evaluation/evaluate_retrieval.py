@@ -8,16 +8,18 @@ at four stages, so the stages are compared on exactly the same inputs:
     hybrid (RRF)        -> the two fused, top 15
     hybrid + reranker   -> those 15 reordered by the cross-encoder (the system's real output order)
 
-Usage:  python -m src.evaluation.evaluate_retrieval
-Writes: reports/retrieval_eval.csv   (one row per stage)
-        reports/retrieval_ranks.csv  (one row per question: the rank at each stage, for error analysis)
+Usage:  python -m src.evaluation.evaluate_retrieval                 (exact-wording benchmark)
+        python -m src.evaluation.evaluate_retrieval --paraphrased   (held-out, everyday wording)
+Writes: reports/retrieval_eval[_paraphrased].csv   (one row per stage)
+        reports/retrieval_ranks[_paraphrased].csv  (one row per question: the rank at each stage)
 """
+import argparse
 import csv
 import json
 import os
 
 from src.evaluation.build_benchmark import (
-    build_numeric_questions, find_gold_chunks, indexed_accessions, load_company_facts,
+    build_numeric_questions, build_paraphrased_questions, find_gold_chunks, indexed_accessions, load_company_facts,
 )
 from src.evaluation.metrics import first_gold_rank, hit_at_k, mean_reciprocal_rank
 from src.ingestion.sec_downloader import get_CIK_ticker
@@ -44,10 +46,17 @@ def stage_rankings(retriever: ProductionRetriever, question: str) -> dict:
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--paraphrased", action="store_true", help="use the everyday-wording benchmark")
+    args = parser.parse_args()
+    suffix = "_paraphrased" if args.paraphrased else ""
+
     with open(CHUNKS_PATH, encoding="utf-8") as f:
         chunks = json.load(f)
 
     questions = build_numeric_questions(load_company_facts(get_CIK_ticker("AAPL")), indexed_accessions())
+    if args.paraphrased:
+        questions = build_paraphrased_questions(questions)
     retriever = ProductionRetriever()
 
     ranks = {stage: [] for stage in STAGES}
@@ -73,11 +82,11 @@ def main():
         summary.append(result)
 
     os.makedirs(REPORTS_DIR, exist_ok=True)
-    with open(os.path.join(REPORTS_DIR, "retrieval_eval.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(REPORTS_DIR, f"retrieval_eval{suffix}.csv"), "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(summary[0].keys()))
         writer.writeheader()
         writer.writerows(summary)
-    with open(os.path.join(REPORTS_DIR, "retrieval_ranks.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(REPORTS_DIR, f"retrieval_ranks{suffix}.csv"), "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(per_question[0].keys()))
         writer.writeheader()
         writer.writerows(per_question)

@@ -85,15 +85,19 @@ class ProductionRetriever:
         fused_candidates = self.reciprocal_rank_fusion(dense_hits, sparse_hits, top_n=15)
         
         # Step 3: Cross-Encoder Reranking
-        pairs = [[query, candidate["payload"]["page_content"]] for candidate in fused_candidates]
+        return self.rerank(query, fused_candidates)[:final_top_k]
+
+    def rerank(self, query: str, candidates: list[dict]) -> list[dict]:
+        """Scores each (query, chunk) pair with the cross-encoder and sorts best first."""
+        if not candidates:
+            return []
+        pairs = [[query, candidate["payload"]["page_content"]] for candidate in candidates]
         rerank_scores = self.reranker.predict(pairs)
-        
-        # Attach rerank scores and sort
-        for i, candidate in enumerate(fused_candidates):
+
+        for i, candidate in enumerate(candidates):
             candidate["rerank_score"] = float(rerank_scores[i])
-            
-        final_ranked = sorted(fused_candidates, key=lambda x: x["rerank_score"], reverse=True)[:final_top_k]
-        return final_ranked
+
+        return sorted(candidates, key=lambda x: x["rerank_score"], reverse=True)
 
 # --- EXECUTION BLOCK (Interactive Test) ---
 if __name__ == "__main__":

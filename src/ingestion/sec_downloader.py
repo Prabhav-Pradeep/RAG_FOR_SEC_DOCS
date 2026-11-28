@@ -67,7 +67,8 @@ def download_htms(results:list,cik:str,save_dir: str = "data/raw_filings") -> li
         htm_op = {
                 "file_path":filepath,
                 "formtype":formtype,
-                "reportdate":reportdate
+                "reportdate":reportdate,
+                "accession":item["accessionNumber"]   # SEC's dashed form, matches XBRL "accn"
             }
         final_htm_obj.append(htm_op)
     return final_htm_obj

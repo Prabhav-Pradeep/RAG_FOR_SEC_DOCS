@@ -198,6 +198,7 @@ def parse_sec_html(filepath: str, doc_metadata: dict) -> list:
             "ticker": doc_metadata.get("ticker"),
             "period": doc_metadata.get("period"),
             "form": doc_metadata.get("form"),
+            "accession": doc_metadata.get("accession"),
             "section": current_item_section  # Dynamically assigned!
         }
         

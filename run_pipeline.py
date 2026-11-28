@@ -40,11 +40,13 @@ def main():
             logging.info(f"Processing file: {filepath}")
             form_type = obj["formtype"]
             report_date = obj["reportdate"]
+            accession = obj["accession"]
             # Create document-level metadata
             doc_metadata = {
                 "ticker": ticker,
                 "form": form_type,  
-                "period": report_date 
+                "period": report_date,
+                "accession": accession
             }
             
             # Parse the HTML into blocks (keeps tables intact)

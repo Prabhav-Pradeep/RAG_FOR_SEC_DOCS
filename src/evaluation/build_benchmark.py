@@ -154,3 +154,63 @@ def facts_in_filings(company_facts: dict, accessions: set) -> list:
                         "form": fact.get("form"),
                     })
     return rows
+
+
+# ---------------------------------------------------------------------------
+# B4. Facts -> questions with known answers
+# ---------------------------------------------------------------------------
+def build_numeric_questions(company_facts: dict, accessions: set, company: str = "Apple") -> list:
+    """
+    One question per (metric, period). The same figure is often reported in more than
+    one filing (e.g. last year-end's cash appears in both the 10-K and the next 10-Q),
+    so each question lists EVERY indexed filing that reports it: retrieving from any
+    of them counts as correct.
+
+    Returns dicts like:
+      {"id": "net income|2026-03-29|2026-06-27",
+       "question": "What was Apple's net income for the three months ended June 27, 2026?",
+       "metric": "net income", "concept": "NetIncomeLoss", "unit": "USD",
+       "value": 29123000000, "start": "2026-03-29", "end": "2026-06-27",
+       "accessions": ["0000320193-26-000020"]}
+    """
+    gaap = company_facts["facts"]["us-gaap"]
+    questions = []
+
+    for metric, concepts in METRICS.items():
+        concept = next((c for c in concepts if c in gaap), None)   # first concept this company reports
+        if concept is None:
+            continue
+        unit = next(iter(gaap[concept]["units"]))                  # "USD" or "USD/shares"
+
+        # Group this concept's facts by the period they cover:
+        #   (start, end) -> {"value": ..., "accessions": [accn, accn, ...]}
+        by_period = {}
+        for fact in gaap[concept]["units"][unit]:
+            if fact["accn"] not in accessions:
+                continue
+            key = (fact.get("start"), fact["end"])
+            if key not in by_period:
+                by_period[key] = {
+                    "value":fact["val"],
+                    "accessions": []
+                }
+            if fact["accn"] not in by_period[key]["accessions"]:
+                by_period[key]["accessions"].append(fact["accn"])
+
+        for (start, end), info in by_period.items():
+            phrase = period_phrase(start, end)
+            if phrase is None:
+                continue
+            preposition = "as of" if start is None else "for"
+            questions.append({
+                "id": f"{metric}|{start}|{end}",
+                "question": f"What was {company}'s {metric} {preposition} {phrase}?",
+                "metric": metric,
+                "concept": concept,
+                "unit": unit,
+                "value": info["value"],
+                "start": start,
+                "end": end,
+                "accessions": sorted(info["accessions"]),
+            })
+    return questions

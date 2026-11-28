@@ -292,6 +292,9 @@ pip install -r requirements.txt
 
 ollama pull llama3.2
 
+# SEC requires a name and contact email on automated requests
+cp .env.example .env              # then edit SEC_USER_AGENT in .env
+
 # Download the filings, build chunks and indices (data/ is not in the repo)
 python run_pipeline.py
 

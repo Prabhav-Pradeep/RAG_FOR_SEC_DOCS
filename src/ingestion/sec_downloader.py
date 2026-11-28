@@ -2,7 +2,8 @@ import json
 import requests
 import time
 import os
-header = {"User-Agent": "Prabhav prabhavpradeep046@gmail.com"}
+from src.ingestion.sec_client import sec_header
+header = sec_header()
 def get_CIK_ticker(ticker:str) -> str:
     url = "https://www.sec.gov/files/company_tickers.json"
     response = requests.get(url, headers=header)

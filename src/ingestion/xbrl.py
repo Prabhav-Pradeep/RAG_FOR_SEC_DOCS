@@ -8,7 +8,7 @@ import time
 
 import requests
 
-from src.ingestion.sec_downloader import header
+from src.ingestion.sec_client import sec_header
 
 XBRL_DIR = "data/xbrl"
 
@@ -21,7 +21,7 @@ def load_company_facts(cik: str) -> dict:
     if not os.path.exists(path):
         url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
         time.sleep(0.12)   # stay under SEC's 10 requests/second limit
-        response = requests.get(url, headers=header, timeout=60)
+        response = requests.get(url, headers=sec_header(), timeout=60)
         if response.status_code != 200:
             raise Exception(f"Failed to fetch {url}: {response.status_code}")
         with open(path, "wb") as f:

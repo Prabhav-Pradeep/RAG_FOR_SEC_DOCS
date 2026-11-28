@@ -66,7 +66,7 @@ def main():
     for set_name, questions in question_sets.items():
         for n, q in enumerate(questions[:args.limit], start=1):
             hits = retriever.retrieve(q["question"], final_top_k=3)
-            answer = generator.generate_answer(q["question"], hits)["answer"]
+            answer = generator.generate_answer(q["question"], hits, retriever.prepare_query(q["question"]))["answer"]
             row = {"set": set_name, "id": q["id"], "question": q["question"], "answer": answer}
             if set_name == "unanswerable":
                 row["category"] = q["category"]

@@ -81,8 +81,7 @@ class ProductionRetriever:
 
     def retrieve(self, query: str, final_top_k: int = 3) -> list[dict]:
         """Full Retrieval Pipeline: Dense + Sparse -> RRF Fusion -> Cross-Encoder Reranking."""
-        if self.rewrite_query is not None:
-            query = self.rewrite_query(query)
+        query = self.prepare_query(query)
         # Step 1: Candidate retrieval
         dense_hits = self.dense_search(query, top_k=20)
         sparse_hits = self.sparse_search(query, top_k=20)
@@ -92,6 +91,10 @@ class ProductionRetriever:
         
         # Step 3: Cross-Encoder Reranking
         return self.rerank(query, fused_candidates)[:final_top_k]
+
+    def prepare_query(self, query: str) -> str:
+        """The question as retrieval sees it (e.g. fiscal periods rewritten into the filings' wording)."""
+        return self.rewrite_query(query) if self.rewrite_query is not None else query
 
     def rerank(self, query: str, candidates: list[dict]) -> list[dict]:
         """Scores each (query, chunk) pair with the cross-encoder and sorts best first."""

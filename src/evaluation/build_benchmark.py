@@ -8,15 +8,9 @@ generate questions whose correct answer is known exactly, with no hand labelling
 """
 import json
 import re
-import os
-import time
 from datetime import date
 
-import requests
-
-from src.ingestion.sec_downloader import header
-
-XBRL_DIR = "data/xbrl"
+from src.ingestion.xbrl import load_company_facts   # noqa: F401  (re-exported for the evaluation scripts)
 
 
 # ---------------------------------------------------------------------------
@@ -102,26 +96,8 @@ def period_phrase(start, end: str):
 
 
 # ---------------------------------------------------------------------------
-# B1. Load company facts (downloaded once, then cached)
+# B1. Which filings are indexed, and their facts (load_company_facts: src/ingestion/xbrl.py)
 # ---------------------------------------------------------------------------
-def load_company_facts(cik: str) -> dict:
-    """cik as a 10-digit string, e.g. '0000320193'. Returns SEC's company-facts JSON."""
-    os.makedirs(XBRL_DIR, exist_ok=True)
-    path = os.path.join(XBRL_DIR, f"CIK{cik}.json")
-
-    if not os.path.exists(path):
-        url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
-        time.sleep(0.12)   # stay under SEC's 10 requests/second limit
-        response = requests.get(url, headers=header, timeout=60)
-        if response.status_code != 200:
-            raise Exception(f"Failed to fetch {url}: {response.status_code}")
-        with open(path, "wb") as f:
-            f.write(response.content)
-
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
-
-
 def indexed_accessions(chunks_path: str = "data/processed/final_chunks.json") -> set:
     """
     Accession numbers of the filings that are actually IN THE INDEX, read from the

@@ -52,10 +52,12 @@ class GroundedGenerator:
             
         return "\n".join(formatted_blocks)
 
-    def generate_answer(self, query: str, retrieved_chunks: list[dict]) -> dict:
+    def generate_answer(self, query: str, retrieved_chunks: list[dict], interpreted_query: str = None) -> dict:
         """
         Takes the user query and retrieved chunks, formats the prompt,
         and calls the LLM with strict guardrails.
+        interpreted_query: the question as retrieval saw it (fiscal periods rewritten into the
+        filings' wording). Shown to the LLM so it can link "Q3 of fiscal 2026" to "June 27, 2026".
         """
         if not retrieved_chunks:
             return {
@@ -64,10 +66,15 @@ class GroundedGenerator:
             }
 
         formatted_context = self._format_context(retrieved_chunks)
-        
+
+        # A small model can't map "Q3 of fiscal 2026" to "Three Months Ended June 27, 2026" by itself
+        interpretation = ""
+        if interpreted_query and interpreted_query != query:
+            interpretation = f"(Using the company's fiscal calendar, this means: {interpreted_query})\n"
+
         user_prompt = (
             f"RETRIEVED CONTEXT:\n{formatted_context}\n\n"
-            f"USER QUESTION: {query}\n\n"
+            f"USER QUESTION: {query}\n{interpretation}\n"
             "ANSWER (remember to cite sources like [Chunk X | Section Y]):"
         )
 

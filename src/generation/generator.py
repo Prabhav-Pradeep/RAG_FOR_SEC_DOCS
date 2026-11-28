@@ -42,10 +42,12 @@ class GroundedGenerator:
             
             doc_id = item.get("doc_id", i)
             ticker = metadata.get("ticker", "N/A")
-            year = metadata.get("year", "N/A")
+            form = metadata.get("form", "N/A")
+            period = metadata.get("period", "N/A")     # was .get("year"): a key renamed in Phase 0, so every header said "Year: N/A"
             section = metadata.get("section", "N/A")
-            
-            block_header = f"--- CONTEXT CHUNK {doc_id} | Ticker: {ticker} | Year: {year} | Section: {section} ---"
+
+            block_header = (f"--- CONTEXT CHUNK {doc_id} | Ticker: {ticker} | Form: {form} "
+                            f"| Period ended: {period} | Section: {section} ---")
             formatted_blocks.append(f"{block_header}\n{content}\n")
             
         return "\n".join(formatted_blocks)

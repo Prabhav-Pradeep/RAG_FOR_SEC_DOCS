@@ -252,3 +252,62 @@ def find_gold_chunks(question: dict, chunks: list) -> list:
         if chunk["metadata"]["accession"] in question["accessions"]
         and any(p.search(chunk["page_content"]) for p in patterns)
     ]
+
+
+# ---------------------------------------------------------------------------
+# B6. Questions the system must REFUSE (the answer is guaranteed not to be in the index)
+# ---------------------------------------------------------------------------
+OTHER_COMPANIES = ["Microsoft", "Tesla", "Amazon"]   # not indexed
+FUTURE_PERIODS = [                                    # after the newest indexed filing
+    "for the three months ended December 26, 2026",
+    "for the fiscal year ended September 25, 2027",
+]
+OLD_PERIODS = [                                       # before anything in the index (the 10-K goes back to 2024)
+    "for the fiscal year ended September 26, 2020",
+]
+BALANCE_SHEET_METRICS = {"cash and cash equivalents", "total current assets", "total assets"}
+
+
+def build_unanswerable_questions(company: str = "Apple") -> list:
+    """
+    Three kinds, each testing a different failure:
+      wrong_company: retrieval WILL find Apple's figures; answering = attributing them to the wrong company
+      future_period: the figure doesn't exist yet; answering = inventing it
+      old_period:    a real figure, but not in the index; answering = using the LLM's own memory
+    Returns dicts like:
+      {"id": "wrong_company|Microsoft|net income", "question": "...", "category": "wrong_company"}
+    """
+    questions = []
+    flow_metrics = [m for m in METRICS if m not in BALANCE_SHEET_METRICS]
+
+    # 1. wrong company: same question shape as a real one, different company
+    for i, metric in enumerate(flow_metrics):
+        other = OTHER_COMPANIES[i % len(OTHER_COMPANIES)]
+        questions.append({
+            "id": f"wrong_company|{other}|{metric}",
+            "question": f"What was {other}'s {metric} for the fiscal year ended September 26, 2026?",
+            "category": "wrong_company",
+        })
+
+    # TODO (you): 2. future periods and 3. old periods.
+    #   For each metric in flow_metrics, and each period in FUTURE_PERIODS, append:
+    #     {"id": f"future_period|{metric}|{period}",
+    #      "question": f"What was {company}'s {metric} {period}?",
+    #      "category": "future_period"}
+    #   Then the same again with OLD_PERIODS and "old_period".
+    #   Expected total: 12 + 24 + 12 = 48.
+    for metric in flow_metrics:
+        for period in FUTURE_PERIODS:
+            questions.append(
+                {"id": f"future_period|{metric}|{period}",
+                    "question": f"What was {company}'s {metric} {period}?",
+                    "category": "future_period"
+                })
+    for metric in flow_metrics:
+        for period in OLD_PERIODS:
+            questions.append(
+                {"id": f"old_period|{metric}|{period}",
+                    "question": f"What was {company}'s {metric} {period}?",
+                    "category": "old_period"
+                })
+    return questions

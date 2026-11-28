@@ -12,8 +12,12 @@ class ProductionRetriever:
         self, 
         indices_dir: str = "data/indices",
         bi_encoder_model: str = "BAAI/bge-small-en-v1.5",
-        cross_encoder_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+        cross_encoder_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        rewrite_query=None,
     ):
+        """rewrite_query: optional function(question) -> question used for retrieval only
+        (e.g. fiscal-period rewriting). The original question is what the LLM sees."""
+        self.rewrite_query = rewrite_query
         print("Initializing Production Retriever...")
         
         # 1. Load Indexes and Metadata
@@ -77,6 +81,8 @@ class ProductionRetriever:
 
     def retrieve(self, query: str, final_top_k: int = 3) -> list[dict]:
         """Full Retrieval Pipeline: Dense + Sparse -> RRF Fusion -> Cross-Encoder Reranking."""
+        if self.rewrite_query is not None:
+            query = self.rewrite_query(query)
         # Step 1: Candidate retrieval
         dense_hits = self.dense_search(query, top_k=20)
         sparse_hits = self.sparse_search(query, top_k=20)

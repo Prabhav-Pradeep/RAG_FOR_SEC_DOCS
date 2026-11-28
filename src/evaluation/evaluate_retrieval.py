@@ -24,6 +24,7 @@ from src.evaluation.build_benchmark import (
 )
 from src.evaluation.metrics import first_gold_rank, hit_at_k, mean_reciprocal_rank
 from src.ingestion.sec_downloader import get_CIK_ticker
+from src.retrieval.query_rewriter import fiscal_calendar, rewrite_periods
 from src.retrieval.retriever import ProductionRetriever
 
 CHUNKS_PATH = "data/processed/final_chunks.json"
@@ -50,22 +51,27 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--paraphrased", nargs="?", const="both", choices=["both", "metric", "period"],
                         help="everyday-wording benchmark: both (default), or only the metric / only the period reworded")
+    parser.add_argument("--rewrite", action="store_true", help="rewrite fiscal-period wording before retrieval")
     args = parser.parse_args()
     suffix = "" if not args.paraphrased else ("_paraphrased" if args.paraphrased == "both" else f"_paraphrased_{args.paraphrased}")
+    suffix += "_rewritten" if args.rewrite else ""
 
     with open(CHUNKS_PATH, encoding="utf-8") as f:
         chunks = json.load(f)
 
-    questions = build_numeric_questions(load_company_facts(get_CIK_ticker("AAPL")), indexed_accessions())
+    company_facts = load_company_facts(get_CIK_ticker("AAPL"))
+    questions = build_numeric_questions(company_facts, indexed_accessions())
     if args.paraphrased:
         questions = build_paraphrased_questions(questions, mode=args.paraphrased)
     retriever = ProductionRetriever()
+    calendar = fiscal_calendar(company_facts)
+    prepare = (lambda text: rewrite_periods(text, calendar)) if args.rewrite else (lambda text: text)
 
     ranks = {stage: [] for stage in STAGES}
     per_question = []
     for n, q in enumerate(questions, start=1):
         gold = find_gold_chunks(q, chunks)
-        rankings = stage_rankings(retriever, q["question"])
+        rankings = stage_rankings(retriever, prepare(q["question"]))
         row = {"id": q["id"], "question": q["question"], "gold_chunks": len(gold)}
         for stage in STAGES:
             rank = first_gold_rank(rankings[stage], gold)

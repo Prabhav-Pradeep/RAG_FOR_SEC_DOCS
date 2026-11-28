@@ -10,9 +10,12 @@ A fully local RAG system that answers questions about SEC 10-K and 10-Q filings 
 - **Financial tables were scrambled during parsing.** The HTML parser dropped `colspan`, putting values under the wrong period. All 46 tables are now rebuilt from the raw HTML (46/46 matched) and stored as self-describing lines; 0 table chunks exceed the 512-token embedding limit (previously 13).
 - **The answer now reaches the LLM.** For *"Apple's total net sales in the quarter ended June 27, 2026"*, the answer chunk moved from dense rank 123 (never retrieved) into the final top 3, and the API answers **$109,417 million**, citing *Part I, Item 2*.
 - **Citations point to real sections.** Chunks with an unknown section dropped from ~100% to 7.4%, and the remaining 7.4% is cover-page text.
+- **An ablation over the project's history** shows the table rebuild was decisive: with the original parsing, the answer reached the LLM's top 3 for **0 of 87** benchmark questions; today, **84%**.
+- **Measured on a benchmark with exact answers.** 135 questions generated from SEC XBRL data (87 answerable, 48 that must be refused). The system answers **80.5%** correctly end to end, **95.9%** when the answer reaches the LLM, and refuses **all 48** unanswerable questions (wrong company, future period, period not indexed).
+- **Everyday wording is the weak spot, and the benchmark shows why.** On the same questions in everyday wording ("revenue in Q3 of fiscal 2026"), retrieval collapsed to Hit@3 0.16. A diagnostic traced most of it to fiscal-period wording, and rewriting periods with the company's XBRL fiscal calendar brought it back to **0.63** (end-to-end answers: 48% → 54%).
 
-*Measured on two Apple filings (FY2026 10-K, Q3 FY2026 10-Q) and checked by hand. A 150+ question benchmark with exact answers is in progress.*
-i dont remember the numbers bruh
+*All numbers: two Apple filings (FY2026 10-K, Q3 FY2026 10-Q), retrieval-only results averaged over 87 questions. Details, caveats and every report are in [Evaluation](#evaluation).*
+
 ---
 
 ## Architecture
@@ -113,6 +116,89 @@ There were also two separate copies of this code (indexer and retriever), so the
 - **Dependencies:** removed 11 unused packages from `requirements.txt`, added 6 missing ones, and pinned exact versions.
 - **API:** removed a dead monkeypatch for a library the API never imports.
 
+### 6. Footers were leaking back in through table captions
+
+The benchmark's error analysis showed the dividends question losing to a chunk whose caption read `Apple Inc. | 2026 Form 10-K | 30`. Captions were built while parsing, but the footer filter ran after parsing, so a footer right before a table became part of its caption: 11 of 78 table pieces. One definition of "footer" is now shared by the filter and the caption builder. **Result:** 0 polluted captions, and the system's Hit@3 rose **0.75 → 0.84**: a few footer-carrying chunks had been pulling in dense search for nearly every Apple question.
+
+### 7. "Q3 of fiscal 2026" never appears in a filing
+
+The filing says "Three Months Ended June 27, 2026". Mapping one to the other needs the company's fiscal calendar (Apple's year ends in September, Microsoft's in June), which no embedding model or keyword index knows. The calendar is built from each company's own XBRL data (each filing is tagged with its fiscal year and period), and questions are rewritten before retrieval (`Q3 FY26`, `the third quarter of fiscal year 2026`, `FY2026 Q3` all handled; unknown periods are left alone). The LLM also gets the translation, since a 3B model can't make it either. Results are in [Evaluation](#evaluation).
+
+---
+
+## Evaluation
+
+### The benchmark
+
+SEC publishes every reported figure as machine-readable XBRL data: a concept (`NetIncomeLoss`), a value, the period it covers, and the filing it came from. That gives questions with **exact, known answers**, generated without hand labelling (`src/evaluation/build_benchmark.py`):
+
+| set | size | example |
+|---|---|---|
+| answerable | 87 | *What was Apple's operating income for the three months ended June 27, 2026?* → $35,695 million |
+| must refuse | 48 | wrong company (*Microsoft's*…), future period (*fiscal year ended September 25, 2027*), period not in the index (*fiscal 2020*) |
+| everyday wording (held out, never tuned on) | 87 | *What was Apple's operating profit in Q3 of fiscal 2026?* (same answers) |
+
+The question count is set by what is indexed (15 metrics × the periods in two filings), not padded. Gold chunks (chunks that contain the answer) are found at evaluation time from the filing's own number format, so the benchmark stays valid when the pipeline changes.
+
+### Retrieval: which stage earns its place?
+
+Hit@3 = the answer is in the 3 chunks the LLM sees.
+
+| stage | exact wording | everyday wording |
+|---|---|---|
+| BM25 only | **0.90** | 0.05 |
+| dense only | 0.43 | 0.14 |
+| hybrid (RRF) | 0.83 | **0.33** |
+| hybrid + reranker *(the system)* | 0.84 | 0.16 |
+
+- On the filing's exact wording, BM25 alone is best: the questions share their words with the chunks.
+- On everyday wording BM25 collapses, and fusing it with dense search more than doubles the best single retriever. That is the case for hybrid retrieval, measured.
+- The reranker looked harmful on everyday wording. A diagnostic (rewording only the metric, or only the period) showed it handles synonyms well ("revenue" ≈ "net sales": Hit@3 0.48 → 0.63) and fails only on fiscal periods, which it can't compute. Fixing the periods instead of removing the reranker keeps both gains.
+
+### Ablation: what each fix was worth
+
+The pipeline rebuilt at earlier commits (each in its own git worktree, with its own code) and scored on the same 87 questions:
+
+| version | Hit@3 | MRR |
+|---|---|---|
+| before the footer filter | **0.00** | 0.005 |
+| + footer filter | 0.00 | 0.012 |
+| + tables rebuilt from the raw HTML | **0.75** | 0.571 |
+| + BM25 tokenizer | 0.75 | 0.568 |
+| + caption-footer fix *(current)* | **0.84** | 0.600 |
+
+- With the original table parsing, the answer was in the index for all 87 questions but reached the top 3 for none of them.
+- The steps are cumulative, so order matters: the footer filter shows no gain on its own because, with tables still broken, there was nothing for it to unblock.
+- The BM25 tokenizer improved BM25's own rankings but did not change the full system's Hit@3 on this benchmark.
+
+### Fiscal-period rewriting
+
+![Hit@3 by question wording, before and after period rewriting](reports/retrieval_by_wording.png)
+
+Caveat: the everyday-wording questions were generated with templates, and the rewriter handles those phrasings, so this is an upper bound for real users. Unrecognised wording is left untouched rather than guessed.
+
+### End to end: the LLM's answers
+
+llama3.2 (3B, local) on the system as deployed. An answer is graded **correct** only if its final figure is the XBRL value (within rounding; "$109.4 billion" counts). A lenient grader that accepted the value anywhere in the answer over-credited answers that quote the right figure and then compute a different one.
+
+| | exact wording | everyday wording | + period hint for the LLM |
+|---|---|---|---|
+| correct | **80.5%** | 48.3% | **54.0%** |
+| correct when the answer reached the LLM | **95.9%** | 74.5% | 83.6% |
+| wrong figure | 4.6% | 13.8% | 11.5% |
+| refused | 14.9% | 36.8% | 34.5% |
+
+| must-refuse category | refused |
+|---|---|
+| wrong company (retrieval *will* return Apple's figures) | **12/12** |
+| future period | **24/24** |
+| period not in the index | **12/12** |
+
+- When retrieval misses, the model mostly refuses instead of guessing (12 of 14 misses on exact wording).
+- Its errors are instructive: computing "operating income" as net sales minus operating expenses, reading "cost of revenue" as net sales minus cost of sales, quoting dividends *per share* as total dividends. These are what the planned numeric guard has to catch.
+
+Every number above is a CSV in `reports/`, and each one can be regenerated with the commands in [Quickstart](#quickstart).
+
 ---
 
 ## Design decisions
@@ -130,11 +216,11 @@ There were also two separate copies of this code (indexer and retriever), so the
 
 Current limitations, and what's planned for each:
 
-- **Small scale.** 1 company and 2 filings (~440 chunks). → Scale to ~30 companies × ~8 filings, with incremental ingestion (skip filings already indexed).
-- **No real benchmark yet.** The numbers above come from a handful of hand-checked questions, and the existing RAGAS check is 3 questions with no ground truth. → A 150+ question benchmark with **exact answers generated from SEC XBRL data**, plus unanswerable questions to test refusals; Hit@k / MRR and answer accuracy; an ablation table so each component (BM25, dense, RRF, reranker, footer filter, table rebuild) has to earn its place with numbers.
-- **Period ambiguity.** *"Cash and cash equivalents at the end of fiscal 2026"* can retrieve the 10-Q instead of the 10-K, because nothing ties "fiscal 2026" to a specific filing. → Filter by ticker, form and period *before* searching.
+- **Small scale.** 1 company and 2 filings (~440 chunks), so the benchmark has 87 answerable questions. → Scale to ~30 companies × ~8 filings, with incremental ingestion (skip filings already indexed).
+- **Templated questions.** The benchmark's questions come from templates, and the everyday-wording set shares phrasing with the period rewriter. → Add hand-written questions (and qualitative ones about risks and segments) as a second held-out set.
+- **Everyday metric names.** With periods fixed, answers reach the LLM 63% of the time on everyday wording vs 84% on the filing's wording; the gap is synonyms ("revenue", "SG&A"). → Metadata filtering by form and period before search, and a reranker suited to financial tables.
 - **Blocking API.** `/ask` is declared `async` but makes blocking calls (embedding, FAISS, reranker, LLM), so concurrent requests run one at a time. → Fix it, then load-test p50/p95 latency at 1, 5 and 20 concurrent users, before and after.
-- **No numeric hallucination check.** The prompt asks for grounded, cited answers, but nothing verifies them. → After generation, check that every number in the answer actually appears in the chunk it cites, and measure the unsupported-number rate before and after.
+- **No numeric hallucination check.** About 5–12% of answers state a wrong figure, often a correct number followed by a wrong calculation. → After generation, check that every number in the answer appears in the chunk it cites, and measure the wrong-figure rate before and after.
 - **Packaging.** → Docker / `docker compose up`, and GitHub Actions running the tests on every push.
 
 ---
@@ -165,14 +251,27 @@ Current limitations, and what's planned for each:
 │   │   ├── html_parser.py       # text blocks, Part/Item tracking, footer filter, table → lines
 │   │   ├── table_cleaning.py    # match tables to raw HTML, fix colspan alignment
 │   │   ├── validation.py        # quality gate per filing
-│   │   └── chunking_engine.py   # text splitter; table splitting with caption headers
+│   │   ├── chunking_engine.py   # text splitter; table splitting with caption headers
+│   │   └── xbrl.py              # SEC XBRL company facts (cached)
 │   ├── indexing/
 │   │   ├── indexer.py           # FAISS + BM25 indices
 │   │   └── tokenizer.py         # the one BM25 tokenizer (index + query)
-│   ├── retrieval/retriever.py   # dense + BM25 → RRF → cross-encoder rerank
+│   ├── retrieval/
+│   │   ├── retriever.py         # dense + BM25 → RRF → cross-encoder rerank
+│   │   ├── fusion.py            # reciprocal rank fusion (pure function)
+│   │   └── query_rewriter.py    # fiscal calendar from XBRL; "Q3 FY26" → the filing's wording
 │   ├── generation/generator.py  # grounded prompt, citations, refusal fallback
-│   ├── evaluation/evaluator.py  # RAGAS check (to be replaced by the XBRL benchmark)
+│   ├── evaluation/
+│   │   ├── build_benchmark.py   # questions with exact answers from XBRL; gold chunks
+│   │   ├── evaluate_retrieval.py# Hit@k / MRR per stage, exact and everyday wording
+│   │   ├── evaluate_answers.py  # end-to-end answers: correct / wrong / refused
+│   │   ├── answer_checks.py     # pull amounts out of answers, strict and lenient grading
+│   │   ├── regrade_answers.py   # re-grade saved answers without calling the LLM
+│   │   ├── ablation.py          # rebuild old commits, score them on the same benchmark
+│   │   ├── make_charts.py       # README chart
+│   │   └── evaluator.py         # legacy RAGAS check (superseded)
 │   └── api/main.py              # FastAPI POST /ask
+├── reports/                     # every evaluation result as CSV, plus the chart
 ├── tests/                       # pytest unit tests
 └── requirements.txt             # pinned
 ```
@@ -198,6 +297,11 @@ python run_pipeline.py
 
 # Run the tests
 python -m pytest tests -q
+
+# Evaluate (results go to reports/)
+python -m src.evaluation.evaluate_retrieval                          # exact wording
+python -m src.evaluation.evaluate_retrieval --paraphrased --rewrite  # everyday wording, with period rewriting
+python -m src.evaluation.evaluate_answers                            # end to end with the LLM (~20 s/answer on CPU)
 
 # Start the API, then open http://127.0.0.1:8000/docs
 uvicorn src.api.main:app

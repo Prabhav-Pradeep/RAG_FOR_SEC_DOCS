@@ -1,0 +1,6 @@
+version,commit,questions,Hit@1,Hit@3,Hit@5,Hit@10,MRR
+1. before footer filter,20e83d3,87,0.0,0.0,0.0,0.046,0.005
+2. + footer filter,c8812e9,87,0.0,0.0,0.0,0.046,0.012
+3. + tables rebuilt from raw HTML,1a666cc,87,0.356,0.747,0.943,1.0,0.571
+4. + BM25 tokenizer,c66d12e,87,0.356,0.747,0.931,1.0,0.568
+5. + caption-footer fix (current),HEAD,87,0.356,0.839,0.954,1.0,0.6
